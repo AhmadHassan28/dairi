@@ -1,6 +1,4 @@
-import { siteConfig } from "@/config/site";
-
-export default function ContactPage() {
-  return <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12"><section className="rounded-2xl bg-pail-blue p-6 text-white sm:p-10"><p className="text-base font-semibold uppercase tracking-[0.18em] text-honey-gold">Get in touch</p><h1 className="mt-2 font-display text-4xl font-semibold sm:text-5xl">We’re here to help.</h1><p className="mt-4 max-w-2xl leading-7 text-vanilla-cream">For order and delivery questions, use the contact details configured for your launch.</p></section><div className="mt-8 grid gap-5 sm:grid-cols-3"><div className="rounded-2xl border border-border bg-surface p-5"><h2 className="font-display text-2xl font-semibold text-pail-blue">Phone</h2><p className="mt-3 leading-7 text-ink-muted">{siteConfig.phone}</p></div><div className="rounded-2xl border border-border bg-surface p-5"><h2 className="font-display text-2xl font-semibold text-pail-blue">WhatsApp</h2><p className="mt-3 leading-7 text-ink-muted">{siteConfig.whatsapp}</p></div><div className="rounded-2xl border border-border bg-surface p-5"><h2 className="font-display text-2xl font-semibold text-pail-blue">Dispatch</h2><p className="mt-3 leading-7 text-ink-muted">{siteConfig.dispatchAddress}</p></div></div></main>;
+export default function PlaceholderPage() {
+  return <main />;
 }
 
