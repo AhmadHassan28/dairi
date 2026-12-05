@@ -39,7 +39,7 @@ export default function ProductCard({ product }: { product: Product }) {
           <span className="text-xs text-ink-muted">Batch {product.batch.productionOrHarvestDate}</span>
         </div>
         <div className="mt-4">
-          <AddToCartButton disabled={!canOrder} label={canOrder ? "Add to cart" : "Lahore only"} />
+          <AddToCartButton disabled={!canOrder} label={canOrder ? "Add to cart" : "Lahore only"} product={product} variantId={selectedVariant?.id} />
         </div>
       </div>
     </article>
