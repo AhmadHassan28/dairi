@@ -126,7 +126,7 @@ export default function CheckoutForm() {
   }
 
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-ghee-amber">Almost there</p>
+    <p className="text-base font-semibold uppercase tracking-[0.16em] text-ghee-amber">Almost there</p>
     <h1 className="mt-2 font-display text-4xl font-semibold text-pail-blue">Checkout</h1>
     <p className="mt-2 text-ink-muted">Guest checkout — no account needed.</p>
     <form className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]" onSubmit={submit} noValidate>
