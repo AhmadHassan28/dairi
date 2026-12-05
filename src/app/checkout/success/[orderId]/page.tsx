@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
+import { Bike, Check, MessageCircle, Snowflake } from "lucide-react";
+import { MalaiCelebratingSvg } from "@/components/brand/MalaiIllustrations";
+import { siteConfig } from "@/config/site";
 import { getDemoOrders } from "@/lib/demo-orders";
 import { formatPKR } from "@/lib/format";
 import { getOrderTotal } from "@/lib/order-totals";
-import { siteConfig } from "@/config/site";
 import type { Order } from "@/types/order";
 
 type Props = { params: Promise<{ orderId: string }> };
@@ -29,44 +31,243 @@ export default function CheckoutSuccessPage({ params }: Props) {
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-      <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-9">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-ghee-amber">Demo confirmation</p>
-        <h1 className="mt-2 font-display text-3xl font-semibold text-pail-blue">Thank you for trying Dairi</h1>
-        {!loaded ? (
-          <div role="status" className="mt-8 animate-pulse space-y-3"><div className="h-5 w-2/3 rounded bg-butter-tint"/><div className="h-24 rounded-2xl bg-canvas"/><span className="sr-only">Loading demo order details…</span></div>
-        ) : !order ? (
-          <div className="mt-6 rounded-xl bg-canvas p-5"><p className="font-semibold text-ink">This demo order is not available in this browser session.</p><p className="mt-2 text-sm text-ink-muted">Demo orders are kept only in the current browser tab and are not stored on a server.</p><Link href="/search" className="mt-4 inline-flex min-h-11 items-center font-semibold text-pail-blue underline">Continue shopping</Link></div>
-        ) : (
-          <>
-            <p className="mt-3 text-ink-muted">Demo reference: <span className="font-semibold text-ink">{order.orderNumber}</span></p>
-            <p className="mt-2 inline-flex rounded-full bg-vanilla-cream px-4 py-2 text-sm font-semibold text-ink">{order.status === "pending_payment" ? "Demo status: pending payment verification" : "Demo status: confirmed"}</p>
+    <main
+      id="top"
+      className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-10 flex flex-col gap-10"
+    >
+      {!loaded ? (
+        <div
+          role="status"
+          className="bg-card-surface border border-cream-border rounded-xl p-10 animate-pulse space-y-4"
+        >
+          <div className="h-8 w-1/3 rounded bg-butter-tint" />
+          <div className="h-24 rounded-lg bg-vanilla-cream" />
+          <span className="sr-only">Loading demo order details…</span>
+        </div>
+      ) : !order ? (
+        <section className="bg-card-surface border border-cream-border rounded-xl p-8 sm:p-12 text-center max-w-2xl mx-auto flex flex-col items-center gap-4 shadow-sm">
+          <h1 className="font-display text-headline-lg text-ink-dark">
+            This demo order is not available in this browser session
+          </h1>
+          <p className="font-body text-body-md text-ink-muted">
+            Demo orders are kept only in the current browser tab and are not stored on a server.
+          </p>
+          <Link
+            href="/search"
+            className="rounded-full bg-honey-gold text-ink-dark px-8 py-3.5 font-label text-label-lg"
+          >
+            Continue shopping
+          </Link>
+        </section>
+      ) : (
+        <>
+          {/* BIG BLOB HEADER "Order placed!" + MALAI CELEBRATING */}
+          <section className="relative bg-pail-blue text-light-on-primary rounded-xl p-7 sm:p-8 lg:p-12 overflow-hidden">
+            <div
+              className="hidden md:block absolute -left-1 top-1/2 -translate-y-1/2 w-5 h-9 bg-canvas-bg rounded-r-full"
+              aria-hidden="true"
+            />
+            <div
+              className="hidden md:block absolute -right-1 top-1/2 -translate-y-1/2 w-5 h-9 bg-canvas-bg rounded-l-full"
+              aria-hidden="true"
+            />
 
-            <section aria-labelledby="order-lines-heading" className="mt-7">
-              <h2 id="order-lines-heading" className="font-display text-xl font-semibold text-pail-blue">Order summary</h2>
-              <ul className="mt-3 divide-y divide-border border-y border-border">
-                {order.items.map((item) => <li key={item.variantId} className="flex justify-between gap-4 py-3 text-sm"><span>{item.productName}{item.optionValue ? ` · ${item.optionValue}` : ""} · {item.size} × {item.quantity}</span><span className="shrink-0 font-semibold">{formatPKR(item.unitPriceRupees * item.quantity)}</span></li>)}
-              </ul>
-              <dl className="mt-4 space-y-3">
-                <div className="flex justify-between gap-4"><dt>Subtotal</dt><dd>{formatPKR(order.subtotalRupees)}</dd></div>
-                <div className="flex justify-between gap-4"><dt>Delivery fee</dt><dd>{formatPKR(siteConfig.deliveryFeeRupees)}</dd></div>
-                <div className="flex justify-between gap-4 border-t border-border pt-3 font-semibold"><dt>Total</dt><dd>{formatPKR(getOrderTotal(order.subtotalRupees))}</dd></div>
-              </dl>
-            </section>
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+              <div className="lg:col-span-8 flex flex-col items-start gap-4">
+                <span className="inline-flex items-center gap-2 rounded-full bg-honey-gold text-ink-dark px-4 py-1.5 font-label text-label-md tabular-nums">
+                  Demo Order #{order.orderNumber}
+                </span>
+                <h1 className="font-display text-display-xl-mobile md:text-display-xl text-light-on-primary">
+                  Order placed!
+                </h1>
+                <p className="font-body text-body-lg text-vanilla-cream max-w-xl">
+                  Shukriya, {order.customerName}! Your demo order is ready to review below.
+                </p>
+              </div>
 
-            <section className="mt-7 grid gap-5 border-t border-border pt-6 sm:grid-cols-2">
-              <div><h2 className="font-semibold text-ink">Delivery</h2><p className="mt-2 text-sm leading-6 text-ink-muted">{order.address.houseNumber}, {order.address.street}, {order.address.areaOrSector}, {order.address.city}</p><p className="mt-1 text-sm text-ink-muted">{order.phone}</p>{order.deliverySlot && <p className="mt-2 text-sm text-ink-muted">{order.deliverySlot.label}: {order.deliverySlot.startTime}–{order.deliverySlot.endTime} (demo slot)</p>}</div>
-              <div><h2 className="font-semibold text-ink">Payment</h2><p className="mt-2 text-sm text-ink-muted">{order.paymentMethod === "cod" ? "Cash on Delivery" : "Bank Transfer / Raast"}</p>{order.paymentMethod === "bank_transfer" && <p className="mt-2 rounded-xl bg-vanilla-cream p-3 text-sm text-ink">TODO: verified bank and Raast details have not been provided. Do not transfer money using placeholder details. This demo order remains pending verification.</p>}</div>
-            </section>
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <a href={shareUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full bg-pail-blue px-5 py-2.5 text-sm font-semibold text-white hover:bg-pail-blue-deep">Share order on WhatsApp</a>
-              <Link href={`/track-order?order=${encodeURIComponent(order.orderNumber)}`} className="inline-flex min-h-11 items-center justify-center rounded-full border border-pail-blue px-5 text-sm font-semibold text-pail-blue hover:bg-vanilla-cream">Track this demo order</Link>
+              <div className="lg:col-span-4 flex justify-center">
+                <div
+                  className="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center"
+                  aria-label="Malai calf celebrating with a honey drip"
+                >
+                  <MalaiCelebratingSvg />
+                </div>
+              </div>
             </div>
-          </>
-        )}
-        <p className="mt-7 rounded-xl bg-canvas p-4 text-sm leading-6 text-ink-muted">Demo only: no real order has been recorded, no delivery is scheduled and no payment has been taken. Order data remains in this browser session.</p>
-      </div>
+          </section>
+
+          {/* TWO-COLUMN SUMMARY + PAYMENT STATUS */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-7 bg-card-surface border border-cream-border rounded-xl p-6 sm:p-7 flex flex-col gap-5 shadow-sm">
+              <h2 className="font-display text-headline-md text-ink-dark">Order Summary</h2>
+
+              <div className="flex flex-col gap-3 border-b border-cream-border pb-4">
+                {order.items.map((item) => (
+                  <div
+                    key={item.variantId}
+                    className="flex items-center justify-between gap-4"
+                  >
+                    <span className="font-body text-body-md text-ink-dark">
+                      {item.productName} ({item.size}
+                      {item.optionValue ? ` ${item.optionValue}` : ""}) × {item.quantity}
+                    </span>
+                    <span className="font-label text-label-md text-ink-dark tabular-nums shrink-0">
+                      {formatPKR(item.unitPriceRupees * item.quantity)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-cream-border pb-4">
+                <div>
+                  <p className="font-label text-label-md text-ink-muted">Delivery address</p>
+                  <p className="font-body text-body-md text-ink-dark">
+                    {order.address.houseNumber}, {order.address.street},{" "}
+                    {order.address.areaOrSector}, {order.address.city}
+                  </p>
+                  <p className="font-body text-sm text-ink-muted mt-1">{order.phone}</p>
+                </div>
+                <div>
+                  <p className="font-label text-label-md text-ink-muted">Delivery slot</p>
+                  <p className="font-body text-body-md text-ink-dark">
+                    {order.deliverySlot
+                      ? `${order.deliverySlot.label}: ${order.deliverySlot.startTime}–${order.deliverySlot.endTime} (demo slot)`
+                      : "Cushioned 4-city courier (demo)"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="flex justify-between font-body text-body-md text-ink-muted">
+                  <span>Subtotal</span>
+                  <span className="tabular-nums">{formatPKR(order.subtotalRupees)}</span>
+                </div>
+                <div className="flex justify-between font-body text-body-md text-ink-muted">
+                  <span>Delivery fee</span>
+                  <span className="tabular-nums">{formatPKR(siteConfig.deliveryFeeRupees)}</span>
+                </div>
+                <div className="flex justify-between font-headline text-title-lg text-ink-dark pt-2 border-t border-cream-border">
+                  <span>Total</span>
+                  <span className="font-display text-headline-md text-pail-blue tabular-nums">
+                    {formatPKR(getOrderTotal(order.subtotalRupees))}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Status Card */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              {order.paymentMethod === "cod" ? (
+                <div className="bg-card-surface border border-cream-border rounded-xl p-6 sm:p-7 flex flex-col gap-4 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display text-headline-md text-ink-dark">
+                      Payment status
+                    </h2>
+                    <span className="inline-flex items-center rounded-full bg-honey-gold text-ink-dark px-3.5 py-1 font-label text-label-md">
+                      Cash on Delivery
+                    </span>
+                  </div>
+                  <p className="font-headline text-title-lg text-ink-dark">
+                    Pay cash on delivery
+                  </p>
+                  <p className="font-body text-body-md text-ink-muted">
+                    Demo total: {formatPKR(getOrderTotal(order.subtotalRupees))}.
+                  </p>
+                </div>
+              ) : (
+                <div className="bg-card-surface border-2 border-honey-gold rounded-xl p-6 sm:p-7 flex flex-col gap-4 shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display text-headline-md text-ink-dark">
+                      Payment status
+                    </h2>
+                    <span className="inline-flex items-center rounded-full bg-honey-gold text-ink-dark px-3.5 py-1 font-label text-label-md">
+                      Bank transfer / Raast
+                    </span>
+                  </div>
+                  <p className="font-headline text-title-lg text-ink-dark">
+                    Demo status: pending payment verification
+                  </p>
+                  <p className="font-body text-body-md text-ink-muted">
+                    TODO: verified bank and Raast details have not been provided. Do not transfer
+                    money using placeholder details.
+                  </p>
+                </div>
+              )}
+
+              <div className="bg-honey-tint border border-honey-gold rounded-xl p-6 flex flex-col gap-2">
+                <span className="font-label text-label-lg text-ink-dark">Demo notice</span>
+                <p className="font-body text-body-md text-ink-dark">
+                  Demo only: no real order has been recorded, no delivery is scheduled, and no
+                  payment has been taken. Order data remains in this browser session.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* WHAT HAPPENS NEXT — 3-STEP TIMELINE */}
+          <section className="bg-vanilla-cream border border-cream-border rounded-xl p-6 sm:p-8 lg:p-10 flex flex-col gap-8">
+            <h2 className="font-display text-headline-lg-mobile sm:text-headline-lg text-ink-dark">
+              What happens next
+            </h2>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-card-surface border-2 border-pail-blue rounded-lg p-6 flex flex-col gap-3">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-meadow-green text-light-on-fresh">
+                  <Check className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="font-headline text-title-lg text-ink-dark">1. Confirmed</h3>
+                <p className="font-body text-body-md text-ink-muted">
+                  Your order is logged at our Lahore hub and assigned to the next batch.
+                </p>
+              </div>
+
+              <div className="bg-card-surface border border-cream-border rounded-lg p-6 flex flex-col gap-3">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-honey-gold text-ink-dark">
+                  <Snowflake className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="font-headline text-title-lg text-ink-dark">2. Packed cold</h3>
+                <p className="font-body text-body-md text-ink-muted">
+                  Fresh cream and butter are sealed in chilled 2–4°C tubs.
+                </p>
+              </div>
+
+              <div className="bg-card-surface border border-cream-border rounded-lg p-6 flex flex-col gap-3">
+                <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-pail-blue text-light-on-primary">
+                  <Bike className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="font-headline text-title-lg text-ink-dark">3. On its way</h3>
+                <p className="font-body text-body-md text-ink-muted">
+                  Rider pings you on WhatsApp before reaching your door.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href={shareUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-honey-gold text-ink-dark px-8 py-4 font-label text-label-lg hover:scale-[1.02] transition-transform"
+              >
+                <MessageCircle className="size-5" aria-hidden="true" />
+                <span>Share order on WhatsApp</span>
+              </a>
+              <Link
+                href={`/track-order?order=${encodeURIComponent(order.orderNumber)}`}
+                className="inline-flex items-center justify-center rounded-full border-2 border-pail-blue bg-card-surface text-ink-dark px-8 py-4 font-label text-label-lg hover:bg-vanilla-cream transition-colors"
+              >
+                Track this demo order
+              </Link>
+              <Link
+                href="/search"
+                className="inline-flex items-center justify-center rounded-full bg-pail-blue text-light-on-primary px-8 py-4 font-label text-label-lg hover:bg-deep-blue transition-colors"
+              >
+                Continue shopping
+              </Link>
+            </div>
+          </section>
+        </>
+      )}
     </main>
   );
 }

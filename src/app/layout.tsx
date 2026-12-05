@@ -1,37 +1,59 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Fraunces, Poppins } from "next/font/google";
 import "./globals.css";
+import { StoreUiProvider } from "@/components/layout/StoreUiProvider";
 import TopNotice from "@/components/layout/TopNotice";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingActions from "@/components/layout/FloatingActions";
+import CitySelectorModal from "@/components/layout/CitySelectorModal";
+import MobileMenu from "@/components/layout/MobileMenu";
+import SupportModals from "@/components/layout/SupportModals";
+import CartDrawer from "@/components/cart/CartDrawer";
 
 const fraunces = Fraunces({
-  variable: "--font-display",
+  variable: "--font-fraunces",
   subsets: ["latin"],
   weight: ["600", "700"],
 });
 
 const poppins = Poppins({
-  variable: "--font-ui",
+  variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Dairi | Pure Dairy & Raw Honey",
-  description: "Farm-fresh dairy and raw honey delivered to your doorstep.",
+  title: "Dairi — Farm-to-Door Dairy & Honey",
+  description:
+    "Fresh cream and butter delivered chilled in Lahore, plus desi ghee and raw honey across 4 cities in Pakistan.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full bg-canvas font-ui text-ink">
-        <TopNotice />
-        <Header />
-        <main className="min-h-[50vh]">{children}</main>
-        <Footer />
-        <FloatingActions />
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${poppins.variable} h-full antialiased`}
+    >
+      <body className="min-h-screen flex flex-col bg-canvas-bg font-body text-ink-dark">
+        <StoreUiProvider>
+          <TopNotice />
+          <Suspense fallback={<div className="h-[68px] md:h-[116px] bg-pail-blue" />}>
+            <Header />
+          </Suspense>
+          <div className="flex-1">{children}</div>
+          <Suspense fallback={<div className="h-48 bg-pail-blue rounded-xl mx-4 sm:mx-6 lg:mx-12" />}>
+            <Footer />
+          </Suspense>
+          <Suspense fallback={null}>
+            <FloatingActions />
+          </Suspense>
+          <CitySelectorModal />
+          <CartDrawer />
+          <MobileMenu />
+          <SupportModals />
+        </StoreUiProvider>
       </body>
     </html>
   );

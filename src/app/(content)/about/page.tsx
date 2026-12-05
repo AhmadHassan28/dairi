@@ -1,4 +1,3 @@
-export default function PlaceholderPage() {
-  return <main />;
-}
+import MeetMalaiPage from "@/app/meet-malai/page";
 
+export default MeetMalaiPage;

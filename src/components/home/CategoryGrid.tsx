@@ -1,25 +1,97 @@
 import Image from "next/image";
 import Link from "next/link";
-
 import { mockCategories } from "@/data/mock";
+
+const CATEGORY_CARDS = [
+  {
+    slug: "fresh-cream",
+    ribbon: "Fresh Cream",
+    title: "Fresh Cream",
+    subtitle: "Thick malai, Lahore morning drop",
+    imageSrc: mockCategories[0].imageSrc,
+  },
+  {
+    slug: "artisan-butter",
+    ribbon: "Artisan Butter",
+    title: "Artisan Butter",
+    subtitle: "Unsalted or lightly salted",
+    imageSrc: mockCategories[1].imageSrc,
+  },
+  {
+    slug: "desi-ghee",
+    ribbon: "Desi Ghee",
+    title: "Desi Ghee",
+    subtitle: "Slow-simmered golden danedar",
+    imageSrc: mockCategories[2].imageSrc,
+  },
+  {
+    slug: "raw-honey",
+    ribbon: "Sidr & Wildflower",
+    title: "Raw Honey",
+    subtitle: "Sidr & Wildflower harvests",
+    imageSrc: mockCategories[3].imageSrc,
+  },
+] as const;
 
 export function CategoryGrid() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <div className="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <div className="section-ribbon"><span className="font-display text-3xl font-semibold text-honey-gold">01</span><h2 className="font-display text-2xl font-semibold sm:text-3xl">Shop by category</h2></div>
+    <section
+      id="categories"
+      className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-6 mb-10">
+        <div className="relative inline-flex items-center gap-5 sm:gap-6 bg-pail-blue text-light-on-primary rounded-xl px-6 sm:px-8 py-4 sm:py-5">
+          <div
+            className="absolute -left-1 top-1/2 -translate-y-1/2 w-3.5 h-6 bg-canvas-bg rounded-r-full"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute -right-1 top-1/2 -translate-y-1/2 w-3.5 h-6 bg-canvas-bg rounded-l-full"
+            aria-hidden="true"
+          />
+          <span className="font-display text-display-lg-mobile sm:text-display-lg text-honey-gold tabular-nums">
+            01
+          </span>
+          <h2 className="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-primary uppercase tracking-tight">
+            Shop by Category
+          </h2>
         </div>
-        <Link href="/search" className="hidden text-base font-semibold text-pail-blue underline decoration-honey-gold decoration-2 underline-offset-4 sm:block">Explore all 5 jars &amp; tubs →</Link>
+
+        <Link
+          href="/search"
+          className="font-label text-label-lg text-pail-blue hover:underline underline-offset-4"
+        >
+          Explore all 5 jars &amp; tubs →
+        </Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {mockCategories.map((category) => (
-          <Link key={category.slug} href={`/category/${category.slug}`} className="group rounded-2xl border border-border bg-surface p-3 shadow-soft transition hover:-translate-y-1 sm:p-4">
-            <div className="relative aspect-square overflow-hidden rounded-xl bg-vanilla-cream">
-              <Image src={category.imageSrc} alt={category.name} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 280px" className="object-cover transition duration-500 group-hover:scale-105" />
-              <span className="absolute left-0 top-3 rounded-r-full bg-honey-gold px-3 py-1 text-sm font-bold text-ink">{category.name}</span>
+
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-stretch">
+        {CATEGORY_CARDS.map((card) => (
+          <Link
+            key={card.slug}
+            href={`/category/${card.slug}`}
+            className="group text-left relative bg-card-surface border border-cream-border rounded-lg p-3 sm:p-4 flex flex-col gap-3 sm:gap-4 shadow-sm transition-transform hover:-translate-y-1"
+          >
+            <div className="relative bg-vanilla-cream rounded-md overflow-hidden aspect-square w-full">
+              <Image
+                src={card.imageSrc}
+                alt={card.title}
+                fill
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 300px"
+                className="object-cover"
+              />
+              <div className="absolute top-3 -left-1 bg-honey-gold text-ink-dark px-3 sm:px-4 py-1 sm:py-1.5 rounded-r-full font-label text-sm sm:text-label-md shadow-sm">
+                {card.ribbon}
+              </div>
             </div>
-            <div className="px-1 pb-1 pt-3"><h3 className="font-display text-xl font-semibold text-ink">{category.name}</h3><p className="mt-1 text-base leading-6 text-ink-muted">{category.slug === "fresh-cream" ? "Thick malai, Lahore morning drop" : category.slug === "artisan-butter" ? "Unsalted or lightly salted" : category.slug === "desi-ghee" ? "Slow-simmered golden danedar" : "Sidr & Wildflower harvests"}</p></div>
+            <div className="px-1 flex flex-col gap-1">
+              <h3 className="font-headline text-title-md sm:text-title-lg text-ink-dark">
+                {card.title}
+              </h3>
+              <p className="font-body text-sm sm:text-body-md text-ink-muted">
+                {card.subtitle}
+              </p>
+            </div>
           </Link>
         ))}
       </div>

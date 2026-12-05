@@ -21,21 +21,45 @@ export interface Batch {
   stockUnits: number;
 }
 
+export interface ProductGalleryTile {
+  id: string;
+  label: string;
+  type: "photo" | "card-light" | "card-blue";
+  caption: string;
+}
+
+export interface ProductAccordion {
+  title: string;
+  content: string;
+  defaultOpen?: boolean;
+}
+
 export interface Product {
   id: string;
   slug: string;
   name: string;
   category: ProductCategorySlug;
+  categoryLabel: string;
+  categoryUpper: string;
   description: string;
+  shortTagline: string;
   fulfillmentZone: FulfillmentZone;
   imageSrc: string;
   imageAlt: string;
   variants: ProductVariant[];
   option?: { label: string; values: string[] };
   batch: Batch;
+  batchLabel: string;
+  shelfLife: string;
+  storageShort: string;
+  sizeFieldLabel: string;
   ingredients: string;
   originOrProcessNote: string;
   infantWarning?: string;
+  extraBatchFields?: { label: string; value: string }[];
+  galleryTiles: ProductGalleryTile[];
+  accordions: ProductAccordion[];
+  malaiQuote: string;
 }
 
 export interface Category {

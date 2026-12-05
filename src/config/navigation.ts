@@ -6,7 +6,7 @@ export const categoryLinks = [
 ] as const;
 
 export const footerLinks = [
-  { href: "/about", label: "About Dairi" },
+  { href: "/meet-malai", label: "Meet Malai" },
   { href: "/how-we-keep-it-fresh", label: "How we keep it fresh" },
   { href: "/faq", label: "FAQs" },
   { href: "/policies/delivery", label: "Delivery Policy" },

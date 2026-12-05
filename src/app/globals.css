@@ -2,43 +2,92 @@
 
 @theme inline {
   --color-pail-blue: #1b2aa8;
+  --color-deep-blue: #121c80;
   --color-pail-blue-deep: #121c80;
   --color-honey-gold: #f59e0b;
   --color-ghee-amber: #b45309;
+  --color-honey-tint: #fef3c7;
+  --color-butter-tint: #fef3c7;
   --color-vanilla-cream: #fff3dc;
+  --color-canvas-bg: #fbf8f3;
   --color-canvas: #fbf8f3;
+  --color-card-surface: #ffffff;
   --color-surface: #ffffff;
+  --color-ink-dark: #1f2433;
   --color-ink: #1f2433;
   --color-ink-muted: #5b6070;
   --color-meadow-green: #15803d;
-  --color-butter-tint: #fef3c7;
+  --color-cream-border: #eadbc0;
+  --color-border: #eadbc0;
+  --color-error: #b91c1c;
   --color-danger: #b91c1c;
-  --color-border: #ede7dc;
+
+  --color-light-primary: #1b2aa8;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #121c80;
+  --color-light-on-primary-container: #fff3dc;
+  --color-light-secondary: #f59e0b;
+  --color-light-on-secondary: #1f2433;
+  --color-light-surface: #fbf8f3;
+  --color-light-on-surface: #1f2433;
+  --color-light-surface-warm: #fff3dc;
+  --color-light-on-surface-warm: #1f2433;
+  --color-light-surface-card: #ffffff;
+  --color-light-on-surface-card: #1f2433;
+  --color-light-on-surface-muted: #5b6070;
+  --color-light-fresh: #15803d;
+  --color-light-on-fresh: #ffffff;
+  --color-light-outline: #eadbc0;
+
   --shadow-soft: 0 2px 12px rgba(31, 36, 51, 0.06);
-  --font-display: var(--font-display);
-  --font-ui: var(--font-ui);
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-headline: var(--font-fraunces), Georgia, serif;
+  --font-title: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-poppins), system-ui, sans-serif;
+  --font-label: var(--font-poppins), system-ui, sans-serif;
+  --font-ui: var(--font-poppins), system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas-bg);
+    color: var(--color-ink-dark);
+  }
+
+  body {
+    background: var(--color-canvas-bg);
+    color: var(--color-ink-dark);
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
-body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
-  font-family: var(--font-ui), sans-serif;
-  font-size: 16px;
-}
-
-/* Keep functional text at a comfortable minimum across the storefront. */
+/* Keep functional text at 14px minimum across the storefront per SKILL.md */
 .text-xs {
   font-size: 0.875rem;
   line-height: 1.25rem;
 }
 
 .text-sm {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.35rem;
 }
 
 button,
@@ -53,6 +102,98 @@ textarea {
   outline: 2px solid var(--color-honey-gold);
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--color-pail-blue);
+}
+
+/* Exact Stitch typographic token helpers */
+.text-display-xl {
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: -1.5px;
+  font-weight: 900;
+}
+
+.text-display-xl-mobile {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  font-weight: 900;
+}
+
+.text-display-lg {
+  font-size: 48px;
+  line-height: 54px;
+  letter-spacing: -1px;
+  font-weight: 900;
+}
+
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.5px;
+  font-weight: 900;
+}
+
+.text-headline-lg {
+  font-size: 36px;
+  line-height: 42px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+
+.text-headline-lg-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 800;
+}
+
+.text-headline-md {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.25px;
+  font-weight: 800;
+}
+
+.text-title-lg {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 800;
+}
+
+.text-title-md {
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-lg {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 500;
 }
 
 .section-ribbon {
@@ -81,3 +222,12 @@ textarea {
 
 .section-ribbon::before { left: -0.45rem; }
 .section-ribbon::after { right: -0.45rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
