@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Fraunces, Poppins } from "next/font/google";
 import "./globals.css";
+import TopNotice from "@/components/layout/TopNotice";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import FloatingActions from "@/components/layout/FloatingActions";
 
 const fraunces = Fraunces({
   variable: "--font-display",
@@ -22,7 +26,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full bg-canvas font-ui text-ink">{children}</body>
+      <body className="min-h-full bg-canvas font-ui text-ink">
+        <TopNotice />
+        <Header />
+        <main className="min-h-[50vh]">{children}</main>
+        <Footer />
+        <FloatingActions />
+      </body>
     </html>
   );
 }
