@@ -38,3 +38,14 @@ export interface Order {
   totalRupees: number;
   createdAt: string;
 }
+
+export interface SavedAddress {
+  id: string;
+  label: string;
+  city: string;
+  areaOrSector: string;
+  street: string;
+  houseNumber: string;
+  landmark?: string;
+  phone: string;
+}

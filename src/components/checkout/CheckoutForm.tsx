@@ -12,7 +12,8 @@ import { addressSchema } from "@/lib/validation/address";
 import { checkoutSchema } from "@/lib/validation/checkout";
 import { useCartStore } from "@/store/cart";
 import { useCity } from "@/hooks/useCity";
-import type { PaymentMethod, DeliverySlot } from "@/types/order";
+import type { Order, PaymentMethod, DeliverySlot } from "@/types/order";
+import { saveDemoOrder } from "@/lib/demo-orders";
 import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
@@ -95,14 +96,30 @@ export default function CheckoutForm() {
     if (blockedItems.length) setSubmitError("Fresh Cream and Butter require cold-chain delivery and are currently available only in Lahore. Remove perishable items to ship Desi Ghee and Honey nationwide, or select Lahore as your delivery city.");
     if (hasPerishables && !slotId) nextErrors.deliverySlotId = "Choose a delivery slot for your chilled items.";
     const chosenSlot = slots.find((slot) => slot.id === slotId);
-    if (hasPerishables && chosenSlot && (Date.now() >= new Date(chosenSlot.cutOffAt).getTime() || chosenSlot.reserved >= chosenSlot.capacity)) nextErrors.deliverySlotId = "That delivery slot is no longer available. Please choose another.";
+    if (hasPerishables && chosenSlot && (now >= new Date(chosenSlot.cutOffAt).getTime() || chosenSlot.reserved >= chosenSlot.capacity)) nextErrors.deliverySlotId = "That delivery slot is no longer available. Please choose another.";
     if ([...items].some((item) => !prices.has(item.variantId))) setSubmitError("A cart item is no longer available in the mock catalogue. Please review your cart.");
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length || items.length === 0 || blockedItems.length || [...items].some((item) => !prices.has(item.variantId))) return;
     setSubmitting(true);
     window.setTimeout(() => {
       const orderId = `DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-      sessionStorage.setItem("dairi-demo-order-subtotal", String(subtotal));
+      const chosenSlot = slots.find((slot) => slot.id === slotId);
+      const order: Order = {
+        id: orderId,
+        orderNumber: orderId,
+        customerName: values.customerName.trim(),
+        phone: values.phone,
+        address: { city, areaOrSector: values.areaOrSector, street: values.street, houseNumber: values.houseNumber, landmark: values.landmark || undefined, notes: values.notes || undefined, phone: values.phone },
+        items: items.map((item) => ({ ...item, unitPriceRupees: prices.get(item.variantId) ?? 0 })),
+        paymentMethod,
+        status: paymentMethod === "bank_transfer" ? "pending_payment" : "confirmed",
+        deliverySlot: chosenSlot,
+        subtotalRupees: subtotal,
+        deliveryFeeRupees: siteConfig.deliveryFeeRupees,
+        totalRupees: getOrderTotal(subtotal),
+        createdAt: new Date().toISOString(),
+      };
+      saveDemoOrder(order);
       clearCart();
       router.push(`/checkout/success/${orderId}`);
     }, 250);
