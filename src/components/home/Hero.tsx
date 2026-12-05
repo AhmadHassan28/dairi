@@ -8,17 +8,18 @@ export function Hero() {
       <div className="relative grid gap-8 overflow-hidden rounded-[1.75rem] bg-pail-blue px-6 py-9 text-white shadow-soft sm:px-10 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-14 lg:py-14">
         <div aria-hidden="true" className="absolute -bottom-8 start-12 h-12 w-28 rotate-2 bg-honey-gold [clip-path:polygon(0_0,100%_0,88%_38%,75%_100%,60%_38%,45%_80%,29%_38%,12%_100%)]" />
         <div className="flex flex-col items-start">
-          <p className="mb-4 inline-flex rounded-full bg-honey-gold px-4 py-2 text-sm font-semibold text-ink">Made with care</p>
+          <Link href="/about" className="mb-4 inline-flex rounded-full bg-honey-gold px-4 py-2 text-sm font-semibold text-ink transition hover:bg-vanilla-cream">Meet Malai · Dairi’s kitchen guide</Link>
           <h1 className="max-w-lg font-display text-4xl font-semibold leading-tight sm:text-6xl">
-            Good food starts with good ingredients.
+            Makkhan lagao, zindagi banao.
           </h1>
-          <p className="mt-5 max-w-md text-base leading-7 text-white sm:text-lg">
+          <p className="mt-5 max-w-md text-base leading-7 text-vanilla-cream sm:text-lg">
             Fresh cream, cultured butter, desi ghee and raw honey for the everyday table.
           </p>
           <div className="mt-7">
-            <Link href="/search" className="inline-flex min-h-12 items-center justify-center rounded-full bg-honey-gold px-7 py-3 text-base font-semibold text-ink transition hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Link href="/search" className="inline-flex min-h-12 items-center justify-center rounded-full bg-honey-gold px-7 py-3 text-base font-semibold text-ink transition hover:bg-vanilla-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Order Fresh Today
             </Link>
+            <Link href="/how-we-keep-it-fresh" className="inline-flex min-h-12 items-center justify-center rounded-full border-2 border-vanilla-cream px-6 py-3 text-base font-semibold text-vanilla-cream transition hover:bg-vanilla-cream hover:text-ink">How we keep it cold</Link>
           </div>
           <ul aria-label="Delivery and product information" className="mt-7 grid w-full gap-3 text-base sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             <li className="flex items-center gap-2"><Check aria-hidden="true" className="size-5 shrink-0 text-honey-gold" /><span>2–4°C chilled dairy</span></li>
