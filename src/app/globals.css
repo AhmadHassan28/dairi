@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-pail-blue: #1b2aa8;
+  --color-pail-blue-deep: #121c80;
+  --color-honey-gold: #f59e0b;
+  --color-ghee-amber: #b45309;
+  --color-vanilla-cream: #fff3dc;
+  --color-canvas: #fbf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #1f2433;
+  --color-ink-muted: #5b6070;
+  --color-meadow-green: #15803d;
+  --color-butter-tint: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-border: #ede7dc;
+  --shadow-soft: 0 2px 12px rgba(31, 36, 51, 0.06);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fbf8f3;
+  color: #1f2433;
+  font-family: var(--font-ui), sans-serif;
+  font-size: 16px;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
 }
