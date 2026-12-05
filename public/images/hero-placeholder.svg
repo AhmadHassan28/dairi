@@ -1,0 +1,15 @@
+<svg width="1200" height="640" viewBox="0 0 1200 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="640" rx="40" fill="#DCECF4"/>
+  <circle cx="1010" cy="118" r="180" fill="#F3C95B" fill-opacity="0.52"/>
+  <circle cx="1060" cy="525" r="210" fill="#BDD9E6"/>
+  <path d="M705 486C705 369 800 274 917 274H1032V486H705Z" fill="#FFF8E8"/>
+  <path d="M758 274H979V486H758V274Z" fill="#F7EBC8"/>
+  <path d="M758 274C758 239 786 211 821 211H916C951 211 979 239 979 274H758Z" fill="#FFFCF5"/>
+  <path d="M791 322H946M791 358H946M791 394H946" stroke="#F3C95B" stroke-width="12" stroke-linecap="round"/>
+  <path d="M182 507C238 443 314 420 391 435C460 448 518 492 548 548H132C142 533 158 519 182 507Z" fill="#9FBE69"/>
+  <path d="M240 477C252 413 302 369 365 357C361 424 327 476 275 510L240 477Z" fill="#5C8550"/>
+  <path d="M328 492C367 426 424 397 490 402C470 459 416 502 353 518L328 492Z" fill="#7CA361"/>
+  <text x="88" y="132" fill="#0B4963" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="5">DAIRI</text>
+  <text x="88" y="186" fill="#0B4963" font-family="Arial, sans-serif" font-size="54" font-weight="700">Fresh from</text>
+  <text x="88" y="247" fill="#0B4963" font-family="Arial, sans-serif" font-size="54" font-weight="700">careful hands.</text>
+</svg>
