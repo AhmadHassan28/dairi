@@ -5,9 +5,10 @@ import { Check } from "lucide-react";
 export function Hero() {
   return (
     <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-      <div className="grid gap-8 overflow-hidden rounded-3xl bg-pail-blue px-6 py-9 text-white shadow-soft sm:px-10 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-14 lg:py-14">
+      <div className="relative grid gap-8 overflow-hidden rounded-[1.75rem] bg-pail-blue px-6 py-9 text-white shadow-soft sm:px-10 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-14 lg:py-14">
+        <div aria-hidden="true" className="absolute -bottom-8 start-12 h-12 w-28 rotate-2 bg-honey-gold [clip-path:polygon(0_0,100%_0,88%_38%,75%_100%,60%_38%,45%_80%,29%_38%,12%_100%)]" />
         <div className="flex flex-col items-start">
-          <p className="mb-4 text-base font-semibold uppercase tracking-[0.2em] text-honey-gold">Made with care</p>
+          <p className="mb-4 inline-flex rounded-full bg-honey-gold px-4 py-2 text-sm font-semibold text-ink">Made with care</p>
           <h1 className="max-w-lg font-display text-4xl font-semibold leading-tight sm:text-6xl">
             Good food starts with good ingredients.
           </h1>
@@ -38,7 +39,7 @@ export function Hero() {
           <div className="absolute end-0 top-4 z-20 size-20 overflow-hidden rounded-full border-4 border-white bg-white shadow-soft sm:end-2 sm:top-7 sm:size-28">
             <Image src="/images/sidr-honey.png" alt="Dairi Sidr Honey" fill sizes="112px" className="object-cover" />
           </div>
-          <div aria-label="Malai, the Dairi calf mascot" role="img" className="absolute -end-1 -top-2 z-30 flex size-20 items-center justify-center rounded-full border-4 border-white bg-honey-gold shadow-soft sm:-end-2 sm:-top-1 sm:size-24">
+          <div aria-label="Malai, the Dairi calf mascot" role="img" className="absolute -end-1 -top-2 z-30 flex size-24 items-center justify-center rounded-full border-4 border-white bg-honey-gold shadow-soft sm:-end-2 sm:-top-1 sm:size-28">
             <svg aria-hidden="true" viewBox="0 0 100 100" className="size-14 sm:size-16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M24 35C14 24 8 30 13 43L24 50M76 35C86 24 92 30 87 43L76 50M33 28C31 17 39 14 43 28M67 28C69 17 61 14 57 28" fill="var(--color-vanilla-cream)" stroke="var(--color-pail-blue)" strokeWidth="4" strokeLinejoin="round" />
               <path d="M24 43C24 30 36 24 50 24C64 24 76 30 76 43V61C76 76 65 83 50 83C35 83 24 76 24 61V43Z" fill="var(--color-vanilla-cream)" stroke="var(--color-pail-blue)" strokeWidth="4" />
