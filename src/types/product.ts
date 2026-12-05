@@ -8,6 +8,7 @@ export interface ProductVariant {
   size: ProductSize;
   priceRupees: number;
   available: boolean;
+  optionValue?: string;
 }
 
 export interface Batch {
@@ -30,6 +31,7 @@ export interface Product {
   imageSrc: string;
   imageAlt: string;
   variants: ProductVariant[];
+  option?: { label: string; values: string[] };
   batch: Batch;
   ingredients: string;
   originOrProcessNote: string;

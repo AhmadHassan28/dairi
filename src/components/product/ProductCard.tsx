@@ -8,6 +8,7 @@ import AddToCartButton from "@/components/product/AddToCartButton";
 import PriceTag from "@/components/product/PriceTag";
 import ShippingBadge from "@/components/product/ShippingBadge";
 import SizeSelector from "@/components/product/SizeSelector";
+import ProductOptionSelector from "@/components/product/ProductOptionSelector";
 import { useCity } from "@/hooks/useCity";
 import { canShipToCity } from "@/lib/delivery";
 import type { Product } from "@/types/product";
@@ -16,6 +17,8 @@ export default function ProductCard({ product }: { product: Product }) {
   const { city } = useCity();
   const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? "");
   const selectedVariant = product.variants.find((variant) => variant.id === selectedVariantId) ?? product.variants[0];
+  const selectedOption = selectedVariant?.optionValue ?? product.option?.values[0] ?? "";
+  const sizeVariants = product.option ? product.variants.filter((variant) => variant.optionValue === selectedOption) : product.variants;
   const canOrder = canShipToCity(product, city);
 
   return (
@@ -32,7 +35,8 @@ export default function ProductCard({ product }: { product: Product }) {
         </div>
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-muted">{product.description}</p>
         <div className="mt-4">
-          <SizeSelector variants={product.variants} selectedVariantId={selectedVariantId} onSelect={setSelectedVariantId} />
+          {product.option && <ProductOptionSelector option={product.option} selectedValue={selectedOption} onSelect={(value) => setSelectedVariantId(product.variants.find((variant) => variant.optionValue === value)?.id ?? "")} />}
+          <div className={product.option ? "mt-3" : ""}><SizeSelector variants={sizeVariants} selectedVariantId={selectedVariantId} onSelect={setSelectedVariantId} /></div>
         </div>
         <div className="mt-4 flex items-center justify-between gap-3">
           <PriceTag amountRupees={selectedVariant?.priceRupees ?? 0} />

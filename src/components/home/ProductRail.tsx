@@ -23,7 +23,7 @@ export function ProductRail({ title, products, tone = "canvas" }: ProductRailPro
                   </div>
                 </Link>
                 <div className="pt-4">
-                  <Badge tone={product.fulfillmentZone === "lahore_cold_chain" ? "amber" : "green"}>{product.fulfillmentZone === "lahore_cold_chain" ? "Lahore only" : "Ships nationwide"}</Badge>
+                  <Badge tone={product.fulfillmentZone === "lahore_cold_chain" ? "amber" : "green"}>{product.fulfillmentZone === "lahore_cold_chain" ? "Lahore only" : "Available in 4 cities"}</Badge>
                   <h3 className="mt-3 font-display text-lg font-semibold leading-tight text-pail-blue sm:text-xl"><Link href={`/product/${product.slug}`}>{product.name}</Link></h3>
                   <p className="mt-2 text-xs text-ink-muted">Batch date: {formatDate(product.batch.productionOrHarvestDate)}</p>
                   <p className="mt-2 text-sm font-semibold text-olive">{formatPKR(variant.priceRupees)}</p>

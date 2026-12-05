@@ -70,7 +70,7 @@ export default function StyleguidePage() {
               <Button variant="accent">Shop honey</Button>
               <Chip>500g</Chip>
               <Badge> Lahore only </Badge>
-              <Badge tone="green">Ships nationwide</Badge>
+              <Badge tone="green">Available in 4 cities</Badge>
               <Ribbon>Fresh today</Ribbon>
             </div>
           </div>
@@ -80,6 +80,8 @@ export default function StyleguidePage() {
             <Select aria-label="Sample select" defaultValue="lahore">
               <option value="lahore">Lahore</option>
               <option value="islamabad">Islamabad</option>
+              <option value="rawalpindi">Rawalpindi</option>
+              <option value="karachi">Karachi</option>
             </Select>
           </div>
           <div className="space-y-4 rounded-2xl border border-border bg-surface p-5 shadow-soft">

@@ -1,33 +1,126 @@
-import type { Category, Product } from "@/types/product";
+import type { Category, Product, ProductVariant } from "@/types/product";
 
-export const mockCategories: Category[] = [
-  { slug: "fresh-cream", name: "Fresh Cream", description: "Chilled cream for tea, desserts, and everyday cooking.", imageSrc: "/images/fresh-cream-placeholder.svg" },
-  { slug: "artisan-butter", name: "Artisan Butter", description: "Small-batch butter, lightly salted or unsalted.", imageSrc: "/images/butter-placeholder.svg" },
-  { slug: "desi-ghee", name: "Desi Ghee", description: "A pantry staple for cooking, baking, and sharing.", imageSrc: "/images/ghee-placeholder.svg" },
-  { slug: "raw-honey", name: "Raw Honey", description: "Sidr and wildflower honey from documented harvest regions.", imageSrc: "/images/honey-placeholder.svg" },
-];
+// DEMO ONLY: these integer PKR prices are temporary placeholders, not launch prices.
+export const DEMO_PRICE_RUPEES = {
+  cream250: 420,
+  cream500: 760,
+  butter250: 680,
+  butter500: 1250,
+  ghee500: 1850,
+  ghee1kg: 3400,
+  sidr250: 1500,
+  sidr500: 2750,
+  sidr1kg: 5100,
+  wildflower250: 1150,
+  wildflower500: 2100,
+  wildflower1kg: 3900,
+} as const;
 
-const batch = (id: string, productId: string, date: string, code: string, expiry: string, storageNote: string): Product["batch"] => ({
+const demoVariant = (id: string, productId: string, size: ProductVariant["size"], priceRupees: number, optionValue?: string): ProductVariant => ({
   id,
   productId,
+  size,
+  priceRupees,
+  available: true,
+  ...(optionValue ? { optionValue } : {}),
+});
+
+const demoBatch = (productId: string, date: string, code: string, expiry: string, storageNote: string): Product["batch"] => ({
+  id: `demo-${productId}-batch`,
+  productId,
   productionOrHarvestDate: date,
-  batchCode: code,
+  batchCode: `DEMO-${code}`,
   expiresAt: expiry,
   storageNote,
   stockUnits: 24,
 });
 
-const product = (value: Product): Product => value;
+export const mockCategories: Category[] = [
+  { slug: "fresh-cream", name: "Fresh Cream", description: "Chilled cream for tea, desserts, and everyday cooking.", imageSrc: "/images/cream.png" },
+  { slug: "artisan-butter", name: "Butter", description: "Unsalted or lightly salted butter in two pack sizes.", imageSrc: "/images/butter.png" },
+  { slug: "desi-ghee", name: "Pure Desi Ghee", description: "A pantry staple for cooking, baking, and sharing.", imageSrc: "/images/desi-ghee.png" },
+  { slug: "raw-honey", name: "Raw Honey", description: "Sidr and wildflower honey in three pack sizes.", imageSrc: "/images/sidr-honey.png" },
+];
 
 export const mockProducts: Product[] = [
-  product({ id: "cream-house", slug: "fresh-cream", name: "Fresh Dairy Cream", category: "fresh-cream", description: "A smooth, chilled cream for chai, desserts, and savoury cooking.", fulfillmentZone: "lahore_cold_chain", imageSrc: "/images/fresh-cream-placeholder.svg", imageAlt: "Jar of fresh dairy cream", variants: [{ id: "cream-250", productId: "cream-house", size: "250g", priceRupees: 420, available: true }, { id: "cream-500", productId: "cream-house", size: "500g", priceRupees: 760, available: true }], batch: batch("batch-cream", "cream-house", "2026-12-04", "CREAM-0412", "2026-12-09", "Keep chilled at 2–4 C. Consume within 5 days."), ingredients: "Dairy cream.", originOrProcessNote: "Prepared in a controlled cold-chain batch." }),
-  product({ id: "cream-rich", slug: "rich-fresh-cream", name: "Rich Fresh Cream", category: "fresh-cream", description: "A fuller cream for desserts, sauces, and weekend breakfasts.", fulfillmentZone: "lahore_cold_chain", imageSrc: "/images/fresh-cream-placeholder.svg", imageAlt: "Bowl of fresh cream", variants: [{ id: "cream-rich-250", productId: "cream-rich", size: "250g", priceRupees: 460, available: true }, { id: "cream-rich-500", productId: "cream-rich", size: "500g", priceRupees: 820, available: true }], batch: batch("batch-cream-rich", "cream-rich", "2026-12-04", "CREAM-0413", "2026-12-09", "Keep chilled at 2–4 C. Consume within 5 days."), ingredients: "Dairy cream.", originOrProcessNote: "Prepared in a controlled cold-chain batch." }),
-  product({ id: "butter-unsalted", slug: "artisan-butter-unsalted", name: "Artisan Butter — Unsalted", category: "artisan-butter", description: "Clean, creamy butter for toast, baking, and cooking.", fulfillmentZone: "lahore_cold_chain", imageSrc: "/images/butter-placeholder.svg", imageAlt: "Block of unsalted artisan butter", variants: [{ id: "butter-unsalted-250", productId: "butter-unsalted", size: "250g", priceRupees: 680, available: true }, { id: "butter-unsalted-500", productId: "butter-unsalted", size: "500g", priceRupees: 1250, available: true }], batch: batch("batch-butter-unsalted", "butter-unsalted", "2026-12-03", "BUTTER-0381", "2026-12-17", "Keep chilled at 2–4 C. Use within the stated shelf life."), ingredients: "Cream.", originOrProcessNote: "Churned in a small batch." }),
-  product({ id: "butter-salted", slug: "artisan-butter-lightly-salted", name: "Artisan Butter — Lightly Salted", category: "artisan-butter", description: "A lightly salted spread with a soft, creamy finish.", fulfillmentZone: "lahore_cold_chain", imageSrc: "/images/butter-placeholder.svg", imageAlt: "Block of lightly salted artisan butter", variants: [{ id: "butter-salted-250", productId: "butter-salted", size: "250g", priceRupees: 700, available: true }, { id: "butter-salted-500", productId: "butter-salted", size: "500g", priceRupees: 1290, available: true }], batch: batch("batch-butter-salted", "butter-salted", "2026-12-03", "BUTTER-0382", "2026-12-17", "Keep chilled at 2–4 C. Use within the stated shelf life."), ingredients: "Cream, salt.", originOrProcessNote: "Churned in a small batch." }),
-  product({ id: "ghee-classic", slug: "desi-ghee-classic", name: "Desi Ghee — Classic", category: "desi-ghee", description: "A golden cooking staple in a protective glass jar.", fulfillmentZone: "nationwide", imageSrc: "/images/ghee-placeholder.svg", imageAlt: "Glass jar of desi ghee", variants: [{ id: "ghee-classic-500", productId: "ghee-classic", size: "500g", priceRupees: 1850, available: true }, { id: "ghee-classic-1kg", productId: "ghee-classic", size: "1kg", priceRupees: 3400, available: true }], batch: batch("batch-ghee-classic", "ghee-classic", "2026-11-28", "GHEE-1128", "2028-11-28", "Store sealed in a cool, dry place. Protect from direct sunlight."), ingredients: "Clarified butterfat.", originOrProcessNote: "Process and origin details pending confirmation." }),
-  product({ id: "ghee-family", slug: "desi-ghee-family-jar", name: "Desi Ghee — Family Jar", category: "desi-ghee", description: "A larger pantry jar for family kitchens and gifting.", fulfillmentZone: "nationwide", imageSrc: "/images/ghee-placeholder.svg", imageAlt: "Large glass jar of desi ghee", variants: [{ id: "ghee-family-500", productId: "ghee-family", size: "500g", priceRupees: 1950, available: true }, { id: "ghee-family-1kg", productId: "ghee-family", size: "1kg", priceRupees: 3600, available: true }], batch: batch("batch-ghee-family", "ghee-family", "2026-11-29", "GHEE-1129", "2028-11-29", "Store sealed in a cool, dry place. Protect from direct sunlight."), ingredients: "Clarified butterfat.", originOrProcessNote: "Process and origin details pending confirmation." }),
-  product({ id: "honey-sidr", slug: "sidr-raw-honey", name: "Sidr Raw Honey", category: "raw-honey", description: "Honey with a deep, rounded sweetness in a protective glass jar.", fulfillmentZone: "nationwide", imageSrc: "/images/honey-placeholder.svg", imageAlt: "Glass jar of Sidr honey", variants: [{ id: "honey-sidr-250", productId: "honey-sidr", size: "250g", priceRupees: 1500, available: true }, { id: "honey-sidr-500", productId: "honey-sidr", size: "500g", priceRupees: 2750, available: true }, { id: "honey-sidr-1kg", productId: "honey-sidr", size: "1kg", priceRupees: 5100, available: true }], batch: batch("batch-honey-sidr", "honey-sidr", "2026-11-20", "HONEY-SIDR-1120", "2028-11-20", "Store sealed at room temperature away from direct sunlight."), ingredients: "Honey.", originOrProcessNote: "Harvest region and purity statement pending confirmation.", infantWarning: "Do not feed honey to infants under 12 months." }),
-  product({ id: "honey-wildflower", slug: "wildflower-raw-honey", name: "Wildflower Raw Honey", category: "raw-honey", description: "A floral honey selected for everyday tea, toast, and gifting.", fulfillmentZone: "nationwide", imageSrc: "/images/honey-placeholder.svg", imageAlt: "Glass jar of wildflower honey", variants: [{ id: "honey-wildflower-250", productId: "honey-wildflower", size: "250g", priceRupees: 1150, available: true }, { id: "honey-wildflower-500", productId: "honey-wildflower", size: "500g", priceRupees: 2100, available: true }, { id: "honey-wildflower-1kg", productId: "honey-wildflower", size: "1kg", priceRupees: 3900, available: true }], batch: batch("batch-honey-wildflower", "honey-wildflower", "2026-11-22", "HONEY-WILD-1122", "2028-11-22", "Store sealed at room temperature away from direct sunlight."), ingredients: "Honey.", originOrProcessNote: "Harvest region and purity statement pending confirmation.", infantWarning: "Do not feed honey to infants under 12 months." }),
+  {
+    id: "fresh-cream",
+    slug: "fresh-cream",
+    name: "Fresh Cream",
+    category: "fresh-cream",
+    description: "A smooth, chilled cream for chai, desserts, and savoury cooking.",
+    fulfillmentZone: "lahore_cold_chain",
+    imageSrc: "/images/cream.png",
+    imageAlt: "Fresh cream served in a white bowl",
+    variants: [demoVariant("cream-250", "fresh-cream", "250g", DEMO_PRICE_RUPEES.cream250), demoVariant("cream-500", "fresh-cream", "500g", DEMO_PRICE_RUPEES.cream500)],
+    batch: demoBatch("fresh-cream", "2026-12-04", "CREAM-0412", "2026-12-09", "DEMO: Keep chilled at 2–4°C. Confirm final storage instructions."),
+    ingredients: "TODO: confirm final ingredient and allergen declaration.",
+    originOrProcessNote: "TODO: confirm approved production and process information.",
+  },
+  {
+    id: "butter",
+    slug: "artisan-butter",
+    name: "Butter",
+    category: "artisan-butter",
+    description: "Choose unsalted or lightly salted butter in a pack size that suits your kitchen.",
+    fulfillmentZone: "lahore_cold_chain",
+    imageSrc: "/images/butter.png",
+    imageAlt: "Block of butter on a white butter dish",
+    option: { label: "Butter type", values: ["Unsalted", "Lightly Salted"] },
+    variants: [
+      demoVariant("butter-unsalted-250", "butter", "250g", DEMO_PRICE_RUPEES.butter250, "Unsalted"),
+      demoVariant("butter-unsalted-500", "butter", "500g", DEMO_PRICE_RUPEES.butter500, "Unsalted"),
+      demoVariant("butter-salted-250", "butter", "250g", DEMO_PRICE_RUPEES.butter250, "Lightly Salted"),
+      demoVariant("butter-salted-500", "butter", "500g", DEMO_PRICE_RUPEES.butter500, "Lightly Salted"),
+    ],
+    batch: demoBatch("butter", "2026-12-03", "BUTTER-0381", "2026-12-17", "DEMO: Keep chilled at 2–4°C. Confirm final storage instructions."),
+    ingredients: "TODO: confirm ingredients for both butter types and allergen declaration.",
+    originOrProcessNote: "TODO: confirm approved churn/process information.",
+  },
+  {
+    id: "desi-ghee",
+    slug: "desi-ghee",
+    name: "Pure Desi Ghee",
+    category: "desi-ghee",
+    description: "Desi ghee in a protective glass jar for everyday cooking and sharing.",
+    fulfillmentZone: "nationwide",
+    imageSrc: "/images/desi-ghee.png",
+    imageAlt: "Desi ghee being poured into a traditional clay pot",
+    variants: [demoVariant("ghee-500", "desi-ghee", "500g", DEMO_PRICE_RUPEES.ghee500), demoVariant("ghee-1kg", "desi-ghee", "1kg", DEMO_PRICE_RUPEES.ghee1kg)],
+    batch: demoBatch("desi-ghee", "2026-11-28", "GHEE-1128", "2028-11-28", "DEMO: Store sealed in a cool, dry place. Confirm final guidance."),
+    ingredients: "TODO: confirm ingredients and allergen declaration.",
+    originOrProcessNote: "TODO: confirm documented origin and process details before making claims.",
+  },
+  {
+    id: "sidr-honey",
+    slug: "sidr-honey",
+    name: "Sidr Honey",
+    category: "raw-honey",
+    description: "Sidr honey in a protective jar, available in three pack sizes.",
+    fulfillmentZone: "nationwide",
+    imageSrc: "/images/sidr-honey.png",
+    imageAlt: "Jar of Sidr honey on a wooden table",
+    variants: [demoVariant("honey-sidr-250", "sidr-honey", "250g", DEMO_PRICE_RUPEES.sidr250), demoVariant("honey-sidr-500", "sidr-honey", "500g", DEMO_PRICE_RUPEES.sidr500), demoVariant("honey-sidr-1kg", "sidr-honey", "1kg", DEMO_PRICE_RUPEES.sidr1kg)],
+    batch: demoBatch("sidr-honey", "2026-11-20", "HONEY-SIDR-1120", "2028-11-20", "DEMO: Store sealed away from direct sunlight. Confirm final guidance."),
+    ingredients: "TODO: confirm final ingredient and allergen declaration.",
+    originOrProcessNote: "TODO: confirm harvest region and evidence for product claims.",
+    infantWarning: "Do not feed honey to infants under 12 months.",
+  },
+  {
+    id: "wildflower-honey",
+    slug: "wildflower-honey",
+    name: "Wildflower Honey",
+    category: "raw-honey",
+    description: "Wildflower honey for tea, toast, and sharing, in three pack sizes.",
+    fulfillmentZone: "nationwide",
+    imageSrc: "/images/wildflower-honey.png",
+    imageAlt: "Jar of wildflower honey among flowers",
+    variants: [demoVariant("honey-wildflower-250", "wildflower-honey", "250g", DEMO_PRICE_RUPEES.wildflower250), demoVariant("honey-wildflower-500", "wildflower-honey", "500g", DEMO_PRICE_RUPEES.wildflower500), demoVariant("honey-wildflower-1kg", "wildflower-honey", "1kg", DEMO_PRICE_RUPEES.wildflower1kg)],
+    batch: demoBatch("wildflower-honey", "2026-11-22", "HONEY-WILD-1122", "2028-11-22", "DEMO: Store sealed away from direct sunlight. Confirm final guidance."),
+    ingredients: "TODO: confirm final ingredient and allergen declaration.",
+    originOrProcessNote: "TODO: confirm harvest region and evidence for product claims.",
+    infantWarning: "Do not feed honey to infants under 12 months.",
+  },
 ];
 
 export const getMockProduct = (slug: string) => mockProducts.find((item) => item.slug === slug);

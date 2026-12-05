@@ -5,6 +5,7 @@ export interface CartItem {
   variantId: string;
   productName: string;
   size: ProductVariant["size"];
+  optionValue?: string;
   unitPriceRupees: number;
   fulfillmentZone: "lahore_cold_chain" | "nationwide";
   quantity: number;

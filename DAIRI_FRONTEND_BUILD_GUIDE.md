@@ -21,7 +21,7 @@ parts every one of them has, and what Dairi should do with each.
 | 7 | Hero / promo banner | Full-width rounded banner image | Rounded banner with one CTA |
 | 8 | Shop by Category | Image cards with colored label, carousel with arrows | 4 large category cards (only four categories, so no carousel needed) |
 | 9 | Product card | Photo, name, price, Add to Cart, heart icon | Photo, name, size chips, price, shipping badge, Add to Cart |
-| 10 | Deals / featured sections | "Deals", "Live Kitchen", "Best Sellers" | "Lahore Fresh Today", "Nationwide Favourites" |
+| 10 | Deals / featured sections | "Deals", "Live Kitchen", "Best Sellers" | "Lahore Fresh Today", "Available in 4 Cities" |
 | 11 | WhatsApp custom-order banner | Cake customization banner with WhatsApp number | Bulk and gifting orders on WhatsApp |
 | 12 | Floating buttons | Back-to-top, search (Snap) | Back-to-top plus WhatsApp chat button |
 | 13 | Footer | Logo, phone, email, address, timings, social icons, app badges, policy links, "Powered by" | Logo, PFA license, hub contact, timings, social, policy links, storage and allergen notice |
@@ -93,7 +93,7 @@ dairi/
    │  └─ admin/                   # phase 2: orders, products, batches, slots
    ├─ components/
    │  ├─ layout/
-   │  │  ├─ TopNotice.tsx         # "Delivering Fresh Dairy in Lahore | Nationwide ..."
+   │  │  ├─ TopNotice.tsx         # Lahore perishables; four-city ghee and honey delivery
    │  │  ├─ Header.tsx
    │  │  ├─ CitySelector.tsx
    │  │  ├─ SearchBar.tsx
@@ -114,7 +114,7 @@ dairi/
    │  │  ├─ ProductGallery.tsx
    │  │  ├─ SizeSelector.tsx
    │  │  ├─ PriceTag.tsx
-   │  │  ├─ ShippingBadge.tsx     # "Lahore only" / "Ships nationwide"
+   │  │  ├─ ShippingBadge.tsx     # "Lahore only" / "Available in 4 cities"
    │  │  ├─ BatchInfoPanel.tsx
    │  │  ├─ InfantWarning.tsx
    │  │  └─ AddToCartButton.tsx
@@ -200,10 +200,15 @@ Done when: /styleguide renders cleanly at 390px and 1440px and no pair fails con
 ```
 Read SKILL.md sections 7 and 8. Create:
 1. types in src/types: Product, ProductVariant, Batch, CartItem, Order, DeliverySlot.
-   Each product has fulfillmentZone: 'lahore_cold_chain' | 'nationwide'. Derive isPerishable
-   from it. Batch has productionOrHarvestDate, batchCode, expiresAt, storageNote.
-2. src/data/mock: 4 categories (fresh-cream, artisan-butter, desi-ghee, raw-honey), 8-10
-   realistic products with variants (sizes and prices in PKR as integers), one batch each.
+   Supported cities are Lahore, Islamabad, Rawalpindi, Karachi (configured in
+   src/config/cities.ts); reject all other cities. Cream and Butter are Lahore-only; ghee and
+   both honeys are available in all four cities. Each product has fulfillmentZone:
+   'lahore_cold_chain' | 'nationwide'. Derive isPerishable from it. Batch has
+   productionOrHarvestDate, batchCode, expiresAt, storageNote.
+2. src/data/mock: 4 categories and exactly 5 products: Fresh Cream (250g, 500g), Butter
+   (Unsalted / Lightly Salted option, each 250g and 500g at the same prices), Pure Desi Ghee
+   (500g, 1kg), Sidr Honey (250g, 500g, 1kg), Wildflower Honey (250g, 500g, 1kg). Use
+   integer PKR demo prices and demo batch records; replace prices before launch.
    Use placeholder images from /public/images.
 3. src/lib/format.ts: formatPKR(1250) -> "PKR 1,250", formatDate, formatPhone for +92.
 4. src/lib/delivery.ts: canShipToCity(item, city) and getBlockedItems(cart, city).
@@ -218,7 +223,8 @@ Done when: tests pass and tsc has no errors.
 
 ```
 Read SKILL.md section 5. Build the shared layout:
-- TopNotice: "Delivering Fresh Dairy in Lahore | Nationwide Shipping on Desi Ghee & Honey"
+- TopNotice: Fresh dairy delivery in Lahore; ghee and honey delivery in Lahore, Islamabad,
+  Rawalpindi and Karachi only. Do not imply delivery outside these cities.
 - Header (sticky): row 1 in pail-blue with CitySelector (left), centered logo, SearchBar,
   account and cart icon with count badge; row 2 in white with Categories dropdown, phone,
   WhatsApp link. On mobile collapse to logo, city chip, cart, hamburger.
@@ -256,7 +262,7 @@ sections are readable at 390px.
 ```
 Build ProductCard and ProductGrid, then app/category/[slug]/page.tsx and app/search/page.tsx.
 ProductCard: photo (consistent crop), name, SizeSelector chips, PriceTag, ShippingBadge
-(amber outline "Lahore only" or green "Ships nationwide"), AddToCartButton. When the selected
+(amber outline "Lahore only" or green "Available in 4 cities"), AddToCartButton. When the selected
 city is not Lahore, perishable cards stay visible but the button becomes disabled with the
 text "Lahore only". Category page: heading, short description, sort (price, newest), grid,
 skeleton loading state, empty state. generateStaticParams for the 4 categories.
@@ -300,8 +306,10 @@ the blocked state, and each button resolves it correctly.
 Build app/checkout/page.tsx with: contact (name, phone +92 format), AddressFields (city,
 area/sector/phase, street, house number, landmark, notes), DeliverySlotPicker (shown only if
 the cart has perishables; Morning 7:00-10:00 AM, Evening 5:00-8:00 PM; disable slots past
-cut-off), PaymentMethodSelector (COD default, Bank Transfer/Raast with BankTransferDetails
-and optional ReceiptUpload, Card/Wallet), OrderSummary. Use react-hook-form-free controlled
+cut-off; demo cut-offs and capacity), PaymentMethodSelector (COD default, Bank Transfer/Raast
+with TODO BankTransferDetails and optional stub ReceiptUpload). Do not expose card or wallet
+options; gateway code remains dormant. OrderSummary shows the configured flat PKR 300 delivery
+fee separately and totals subtotal + fee. Use react-hook-form-free controlled
 state or plain forms with Zod schemas from src/lib/validation. Re-run the perishable/city
 check before submit. Submitting for now calls a mock function that returns an order id and
 redirects to /checkout/success/[orderId].
@@ -313,7 +321,8 @@ Done when: validation errors are clear and announced to screen readers, the page
 ### Prompt 9. Success, tracking, and account pages
 
 ```
-Build checkout/success/[orderId] (order summary, delivery slot, payment instructions for bank
+Build checkout/success/[orderId] (order summary with separately displayed configured PKR 300
+delivery fee and total, delivery slot, payment instructions for bank
 transfer, WhatsApp share/confirm button), track-order (order number + phone), and the account
 pages (orders list, order detail, saved addresses). Use mock data. Guest checkout must work
 without an account.
@@ -339,8 +348,8 @@ Create Supabase migrations for: categories, products, product_variants, batches,
 delivery_slots, orders, order_items, payments. Enable RLS on every table with policies:
 public read for catalog tables; orders readable only by owner or admin; no direct client
 writes to orders. Write a Postgres RPC create_order that, in one transaction, validates the
-cart server-side, recomputes prices from the database, rejects perishable items for non-Lahore
-cities, allocates stock from batches first-expiry-first-out, inserts order and order_items
+cart server-side, recomputes prices and the configured delivery fee, rejects perishable items
+outside Lahore and every unsupported city, allocates stock from batches first-expiry-first-out, inserts order and order_items
 with price snapshots, and returns the order id. Replace mock data with queries in
 src/lib/queries. Keep the service role key in server-only code (lib/supabase/admin.ts).
 
@@ -351,8 +360,9 @@ another user's order.
 ### Prompt 12. Payments and receipts
 
 ```
-Implement /api/webhooks/safepay and /api/webhooks/payfast with signature verification and
-idempotent handling (a repeated webhook must not double-process). Implement
+For later activation only, implement /api/webhooks/safepay and /api/webhooks/payfast with
+signature verification and idempotent handling (a repeated webhook must not double-process).
+Gateway options are not exposed at launch (COD and Bank Transfer/Raast only). Implement
 /api/receipt-upload storing images in a private Supabase Storage bucket linked to the order.
 Bank transfer and COD orders stay in the right statuses (pending_payment, confirmed). Never
 trust amounts from the client.

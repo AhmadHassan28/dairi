@@ -4,8 +4,8 @@ description: >
   Use this skill whenever designing, writing copy for, or building anything for Dairi, a
   Pakistani D2C brand selling fresh cream, artisan butter, pure desi ghee and raw honey:
   storefront pages, components, checkout, admin, emails, WhatsApp messages, banners, or
-  Supabase schema. Covers brand tokens, layout patterns, tone of voice, the Lahore
-  cold-chain vs nationwide shipping rules, and the Next.js + Supabase engineering standards.
+  Supabase schema. Covers brand tokens, layout patterns, tone of voice, Lahore cold-chain
+  vs four-city shipping rules, and the Next.js + Supabase engineering standards.
 ---
 
 # Dairi Storefront Skill
@@ -105,8 +105,8 @@ colors: {
    an indicator for cold-chain availability), logo centered, search, account, cart with count
    badge on the right.
 2. Row 2, white: Categories dropdown, phone number, WhatsApp link.
-3. Thin notice strip above or below: *"Delivering Fresh Dairy in Lahore | Nationwide Shipping on
-   Desi Ghee & Honey"*.
+3. Thin notice strip above or below: *"Fresh dairy delivery in Lahore | Ghee and honey delivery
+   in Lahore, Islamabad, Rawalpindi and Karachi"*.
 4. Mobile: collapse to logo, city chip, cart, hamburger. Category pills become a horizontally
    scrollable row. Make sure the last pill never wraps or clips (a flaw seen on one reference
    site).
@@ -123,7 +123,7 @@ colors: {
 8. Footer
 
 **Product card:** photo, name, pack-size chips (250g / 500g / 1kg), price, shipping badge
-(`Lahore only` in amber outline or `Ships nationwide` in `meadow-green`), Add to Cart button
+(`Lahore only` in amber outline or `Available in 4 cities` in `meadow-green`), Add to Cart button
 (`pail-blue`, white text). Heart/wishlist icon top-right of the photo is optional.
 
 **Product page:** gallery, size selector, delivery check by city, a "Batch details" panel on
@@ -162,10 +162,13 @@ minimum, thumb-reachable primary actions, no hover-only information.
 |---|---|---|---|
 | Fresh Cream | 250g, 500g | `lahore_cold_chain` (2-4 C) | Production/milking date, batch code, consume-within days |
 | Artisan Butter (unsalted / lightly salted) | 250g, 500g | `lahore_cold_chain` (2-4 C) | Churn batch date, storage temp, shelf life |
-| Pure Desi Ghee | 500g, 1kg glass jar | `nationwide` (+ Lahore) | Origin and process notes, batch code, storage guidance |
-| Raw Honey (Sidr / Wildflower) | 250g, 500g, 1kg glass jar | `nationwide` (+ Lahore) | Harvest region, harvest batch date, purity statement, infant warning |
+| Pure Desi Ghee | 500g, 1kg glass jar | Lahore, Islamabad, Rawalpindi, Karachi only | Origin and process notes, batch code, storage guidance |
+| Sidr Honey | 250g, 500g, 1kg glass jar | Lahore, Islamabad, Rawalpindi, Karachi only | Harvest region, harvest batch date, documented claims, infant warning |
+| Wildflower Honey | 250g, 500g, 1kg glass jar | Lahore, Islamabad, Rawalpindi, Karachi only | Harvest region, harvest batch date, documented claims, infant warning |
 
-Glass jars shipped nationwide need protective packaging. Mention it on the product page.
+The supported-city allowlist lives in `src/config/cities.ts`; reject all other destinations.
+Glass jars delivered outside Lahore need protective packaging. Mention it on the product page.
+The five-product mock catalogue uses integer demo prices. Replace with real prices before launch.
 
 ## 8. Checkout and delivery logic
 
@@ -188,9 +191,11 @@ Glass jars shipped nationwide need protective packaging. Mention it on the produ
   `+92 3XX XXXXXXX` format. Do not depend on postal codes.
 - **Payments:**
   1. Cash on Delivery (default)
-  2. Bank transfer / Raast, showing Dairi IBAN and Raast ID, optional receipt upload
-  3. Card / mobile wallet via webhook-verified gateway (Safepay or PayFast)
+  2. Bank transfer / Raast, with TODO bank details and optional receipt upload
+  - Card and mobile-wallet options are not exposed at launch; gateway code remains dormant.
   - Bank transfer orders stay `pending_payment` until verified by an admin.
+  - Charge a flat PKR 300 delivery fee on every order, in all supported cities. Store the integer
+    in `src/config/site.ts`; recompute it with the subtotal on the server, never from client input.
 - **WhatsApp:** every order confirmation also goes to WhatsApp. Provide a "Order on WhatsApp"
   button for bulk and gift orders.
 - **Replacement policy:** perishables damaged or warm on arrival get a replacement. Spell the

@@ -1,6 +1,6 @@
 import type { CartItem } from "./cart";
 
-export type PaymentMethod = "cod" | "bank_transfer" | "card_or_wallet";
+export type PaymentMethod = "cod" | "bank_transfer";
 export type OrderStatus = "pending_payment" | "confirmed" | "preparing" | "delivered" | "cancelled";
 
 export interface DeliverySlot {
@@ -34,5 +34,7 @@ export interface Order {
   status: OrderStatus;
   deliverySlot?: DeliverySlot;
   subtotalRupees: number;
+  deliveryFeeRupees: number;
+  totalRupees: number;
   createdAt: string;
 }

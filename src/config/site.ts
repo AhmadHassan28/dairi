@@ -5,6 +5,7 @@ export const siteConfig = {
   whatsapp: process.env.NEXT_PUBLIC_DAIRY_WHATSAPP ?? "TODO: WhatsApp number",
   dispatchAddress: process.env.NEXT_PUBLIC_DAIRY_DISPATCH_ADDRESS ?? "TODO: Lahore dispatch hub address",
   pfaLicense: process.env.NEXT_PUBLIC_PFA_LICENSE ?? null,
+  deliveryFeeRupees: 300,
 } as const;
 
 if (process.env.NODE_ENV === "development" && !siteConfig.pfaLicense) {

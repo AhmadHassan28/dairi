@@ -10,7 +10,7 @@ export default function AddToCartButton({ disabled = false, label = "Add to cart
 
   function handleAdd() {
     if (!product || !variant) return;
-    addItem({ productId: product.id, variantId: variant.id, productName: product.name, size: variant.size, unitPriceRupees: variant.priceRupees, fulfillmentZone: product.fulfillmentZone });
+    addItem({ productId: product.id, variantId: variant.id, productName: product.name, size: variant.size, optionValue: variant.optionValue, unitPriceRupees: variant.priceRupees, fulfillmentZone: product.fulfillmentZone });
   }
 
   return <Button type="button" disabled={disabled} onClick={handleAdd} className="w-full rounded-xl">{label}</Button>;

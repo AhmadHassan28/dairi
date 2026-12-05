@@ -15,7 +15,7 @@ export default function HomePage() {
       <Hero />
       <CategoryGrid />
       <ProductRail title="Lahore Fresh Today" products={lahoreProducts} tone="vanilla" />
-      <ProductRail title="Nationwide Favourites" products={nationwideProducts} />
+      <ProductRail title="Available in 4 Cities" products={nationwideProducts} />
       <ColdChainStrip />
       <BatchProof />
       <WhatsAppBanner />

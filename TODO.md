@@ -1,10 +1,14 @@
 # Dairi launch TODOs
 
-- [ ] Confirm Lahore dispatch cut-off times and per-slot capacity. Checkout currently uses clearly labeled demo cut-offs (6:00 AM for Morning, 2:00 PM for Evening) and demo capacity values; these are not operating promises.
-- [ ] Provide verified bank name, account title, IBAN, and Raast ID before enabling bank transfer instructions.
-- [ ] Connect receipt upload to approved storage and define file size/type limits before collecting real receipts.
-- [ ] Configure and verify the payment gateway before enabling card or mobile-wallet payments.
-- [ ] Supply the Lahore dispatch phone, WhatsApp number, and address.
-- [ ] Supply the verified PFA license number and final legal/policy copy.
-- [ ] Replace illustrative product photos and mock batch/catalogue information with approved real assets and records.
-- [ ] Configure Supabase and server-side order validation before creating real orders.
+- [ ] Replace demo integer catalogue prices with real prices before launch.
+- [ ] Replace demo batch codes, dates, shelf-life, harvest/origin, storage and process data with verified product records.
+- [ ] Supply and approve final product photography for each of the five products.
+- [ ] Supply verified PFA license number.
+- [ ] Supply Lahore dispatch phone, WhatsApp number and dispatch address.
+- [ ] Supply verified bank name, account title, IBAN and Raast ID before enabling transfer instructions.
+- [ ] Connect optional receipt upload to approved private storage and define file type/size limits.
+- [ ] Approve legal copy for terms, privacy, delivery, returns/replacements, allergen/storage notice and claim window.
+- [ ] Confirm Lahore dispatch cut-offs and per-slot capacity. Current 6:00 AM Morning and 2:00 PM Evening cut-offs and capacity values are demo only, not operating promises.
+- [ ] Configure Supabase, RLS and server-side order/stock validation before creating real orders.
+- [ ] Configure and verify Safepay/PayFast only if card or wallet payments are approved for a later launch phase; currently dormant and not exposed.
+- [ ] Verify customer contact and footer details in production environment configuration.
