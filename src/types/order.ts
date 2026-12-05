@@ -19,6 +19,7 @@ export interface DeliveryAddress {
   street: string;
   houseNumber: string;
   landmark?: string;
+  notes?: string;
   phone: string;
 }
 
