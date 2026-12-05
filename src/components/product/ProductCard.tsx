@@ -1,3 +1,47 @@
-export default function ProductCard() {
-  return null;
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+
+import AddToCartButton from "@/components/product/AddToCartButton";
+import PriceTag from "@/components/product/PriceTag";
+import ShippingBadge from "@/components/product/ShippingBadge";
+import SizeSelector from "@/components/product/SizeSelector";
+import { useCity } from "@/hooks/useCity";
+import { canShipToCity } from "@/lib/delivery";
+import type { Product } from "@/types/product";
+
+export default function ProductCard({ product }: { product: Product }) {
+  const { city } = useCity();
+  const [selectedVariantId, setSelectedVariantId] = useState(product.variants[0]?.id ?? "");
+  const selectedVariant = product.variants.find((variant) => variant.id === selectedVariantId) ?? product.variants[0];
+  const canOrder = canShipToCity(product, city);
+
+  return (
+    <article className="flex min-w-0 flex-col">
+      <Link href={`/product/${product.slug}`} className="group relative block overflow-hidden rounded-2xl bg-surface shadow-soft">
+        <div className="relative aspect-[4/5]">
+          <Image src={product.imageSrc} alt={product.imageAlt} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 280px" className="object-cover transition duration-500 group-hover:scale-105" />
+        </div>
+      </Link>
+      <div className="flex flex-1 flex-col pt-4">
+        <div className="flex items-start justify-between gap-2">
+          <h2 className="font-display text-lg font-semibold leading-tight text-pail-blue"><Link href={`/product/${product.slug}`}>{product.name}</Link></h2>
+          <ShippingBadge fulfillmentZone={product.fulfillmentZone} />
+        </div>
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-muted">{product.description}</p>
+        <div className="mt-4">
+          <SizeSelector variants={product.variants} selectedVariantId={selectedVariantId} onSelect={setSelectedVariantId} />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <PriceTag amountRupees={selectedVariant?.priceRupees ?? 0} />
+          <span className="text-xs text-ink-muted">Batch {product.batch.productionOrHarvestDate}</span>
+        </div>
+        <div className="mt-4">
+          <AddToCartButton disabled={!canOrder} label={canOrder ? "Add to cart" : "Lahore only"} />
+        </div>
+      </div>
+    </article>
+  );
 }
