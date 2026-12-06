@@ -1,8 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dairi storefront
+
+Next.js storefront for Dairi dairy and honey orders.
 
 ## Getting Started
 
-First, run the development server:
+Copy `.env.example` to `.env.local`, then add the local Supabase values. Never commit
+`.env.local`. For Phase A owner email alerts, add `RESEND_API_KEY`, `EMAIL_FROM`,
+`OWNER_NOTIFY_EMAIL`, and `EMAIL_RETRY_SECRET`; keep `EMAIL_CUSTOMER_ENABLED=false` until
+customer email content and a verified sending domain are approved.
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -18,7 +25,16 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The order email outbox migration is intentionally reviewed before applying. After reviewing
+`supabase/migrations/20261207100000_prompt13_email_outbox.sql`, apply the linked Supabase
+migrations with `npx supabase db push`.
+
+## Owner email alerts
+
+Owner alerts are server-only and never block order creation if Resend fails. Failed alerts are
+stored in `email_outbox` and can be retried with `POST /api/email/retry` using the
+`x-email-retry-secret` header. The customer email templates are present but disabled unless
+`EMAIL_CUSTOMER_ENABLED=true`.
 
 ## Learn More
 

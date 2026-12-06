@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCatalogProducts } from "@/lib/queries/catalog";
 import { checkoutSchema } from "@/lib/validation/checkout";
+import { enqueueOwnerAlert, retryFailedOwnerAlerts } from "@/lib/email/service";
 
 const cartLineSchema = z.object({
   productId: z.string().trim().min(1),
@@ -88,6 +89,24 @@ export async function POST(request: Request) {
     }
 
     const order = data[0];
+    void enqueueOwnerAlert(`order:${order.result_order_id}`, "owner_new_order", {
+      orderNumber: order.result_order_number,
+      customerName: input.customerName,
+      phone: input.address.phone,
+      city: input.address.city,
+      address: [input.address.houseNumber, input.address.street, input.address.areaOrSector, input.address.landmark].filter(Boolean).join(", "),
+      deliverySlot: input.deliverySlotId ?? "No chilled slot required",
+      paymentMethod: input.paymentMethod === "bank_transfer" ? "bank_transfer_raast" : "cod",
+      items: input.cart.map((line) => {
+        const product = products.find((candidate) => candidate.id === line.productId);
+        const variant = product?.variants.find((candidate) => candidate.size === line.size && (candidate.optionValue ?? undefined) === line.optionValue);
+        return { name: product?.name ?? line.productId, size: line.size, option: line.optionValue, quantity: line.quantity, unitPriceRupees: variant?.priceRupees ?? 0 };
+      }),
+      subtotalRupees: order.result_subtotal_rupees,
+      deliveryFeeRupees: order.result_delivery_fee_rupees,
+      totalRupees: order.result_total_rupees,
+    }).catch(() => undefined);
+    void retryFailedOwnerAlerts().catch(() => undefined);
     return NextResponse.json({
       orderId: order.result_order_id,
       orderNumber: order.result_order_number,

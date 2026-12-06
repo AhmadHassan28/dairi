@@ -178,13 +178,14 @@ export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
       return;
     }
 
+    const normalizedAddress = addressResult.success ? addressResult.data : addressPayload;
     setSubmitting(true);
     void fetch("/api/orders", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         customerName: values.customerName,
-        address: addressPayload,
+        address: normalizedAddress,
         paymentMethod,
         deliverySlotId: hasPerishables ? slotId : undefined,
         idempotencyKey: crypto.randomUUID(),

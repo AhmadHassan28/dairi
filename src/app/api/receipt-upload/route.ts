@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { normalizePakistanPhone } from "@/lib/validation/address";
+import { enqueueOwnerAlert } from "@/lib/email/service";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
-const phonePattern = /^(?:\+92|0092|0)\s?3\d{2}\s?\d{3}\s?\d{4}$/;
-
 function normalizePhone(value: string) {
-  return value.replace(/\s|-/g, "");
+  return normalizePakistanPhone(value)?.replace(/\s/g, "") ?? value.replace(/\s|-/g, "");
 }
 
 export async function POST(request: Request) {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const phone = String(formData.get("phone") ?? "").trim();
   const file = formData.get("file");
 
-  if (!orderNumber || !phonePattern.test(phone) || !(file instanceof File)) {
+  if (!orderNumber || !normalizePakistanPhone(phone) || !(file instanceof File)) {
     return NextResponse.json({ error: "Enter valid receipt details." }, { status: 400 });
   }
   if (!allowedTypes.has(file.type) || file.size < 1 || file.size > MAX_FILE_SIZE) {
@@ -53,6 +53,8 @@ export async function POST(request: Request) {
     await supabase.storage.from("payment-receipts").remove([path]);
     return NextResponse.json({ error: "Receipt could not be linked to the order." }, { status: 500 });
   }
+
+  void enqueueOwnerAlert(`receipt:${order.id}:${path}`, "owner_receipt_uploaded", { orderNumber, phone, path }).catch(() => undefined);
 
   return NextResponse.json({ ok: true, message: "Receipt uploaded for review." });
 }

@@ -30,7 +30,7 @@ export default function AccountAddressesPage() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = addressSchema.safeParse({ ...fields, phone: fields.phone.replace(/[\s-]/g, ""), landmark: fields.landmark || undefined });
+    const result = addressSchema.safeParse({ ...fields, landmark: fields.landmark || undefined });
     if (!result.success) {
       setErrors(Object.fromEntries(result.error.issues.map((issue) => [issue.path.join("."), issue.message])));
       return;

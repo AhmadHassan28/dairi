@@ -1,4 +1,4 @@
-export type Json =
+﻿export type Json =
   | string
   | number
   | boolean
@@ -218,6 +218,46 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      email_outbox: {
+        Row: {
+          attempts: number
+          created_at: string
+          event_key: string
+          event_type: string
+          id: string
+          last_error: string | null
+          payload: NonNullable<Json>
+          sent_at: string | null
+          status: string
+          to_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          event_key: string
+          event_type: string
+          id?: string
+          last_error?: string | null
+          payload?: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+          to_email: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          event_key?: string
+          event_type?: string
+          id?: string
+          last_error?: string | null
+          payload?: NonNullable<Json>
+          sent_at?: string | null
+          status?: string
+          to_email?: string
+        }
+        Relationships: []
       }
       order_items: {
         Row: {
@@ -882,3 +922,4 @@ export const Constants = {
     },
   },
 } as const
+
