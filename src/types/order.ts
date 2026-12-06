@@ -5,12 +5,15 @@ export type OrderStatus = "pending_payment" | "confirmed" | "preparing" | "deliv
 
 export interface DeliverySlot {
   id: string;
+  slotDate?: string;
   label: "Morning" | "Evening";
   startTime: string;
   endTime: string;
   cutOffAt: string;
   capacity: number;
   reserved: number;
+  remainingCapacity?: number;
+  isOpen?: boolean;
 }
 
 export interface DeliveryAddress {

@@ -44,38 +44,7 @@ const initialValues: Values = {
   notes: "",
 };
 
-function makeMockSlots(): DeliverySlot[] {
-  const nowInLahore = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Karachi" }),
-  );
-  return Array.from({ length: 2 }, (_, day) => {
-    const date = new Date(nowInLahore);
-    date.setDate(date.getDate() + day);
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-    return [
-      {
-        id: `${key}-morning`,
-        label: "Morning" as const,
-        startTime: "7:00 AM",
-        endTime: "10:00 AM",
-        cutOffAt: `${key}T06:00:00+05:00`,
-        capacity: 24,
-        reserved: 0,
-      },
-      {
-        id: `${key}-evening`,
-        label: "Evening" as const,
-        startTime: "5:00 PM",
-        endTime: "8:00 PM",
-        cutOffAt: `${key}T14:00:00+05:00`,
-        capacity: 24,
-        reserved: 0,
-      },
-    ];
-  }).flat();
-}
-
-export default function CheckoutForm() {
+export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
   const router = useRouter();
   const items = useCartStore((state) => state.items);
   const removePerishableItems = useCartStore((state) => state.removePerishableItems);
@@ -89,8 +58,6 @@ export default function CheckoutForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [slots, setSlots] = useState<DeliverySlot[]>([]);
-  const [now, setNow] = useState(0);
 
   const hasPerishables = items.some((item) => isColdChainZone(item.fulfillmentZone));
   const blockedItems = getBlockedItems(items, city);
@@ -107,18 +74,9 @@ export default function CheckoutForm() {
     setValues((current) => ({ ...current, [key]: value }));
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const nextSlots = makeMockSlots();
-      const currentTime = Date.now();
-      setSlots(nextSlots);
-      setNow(currentTime);
-      const firstAvailable = nextSlots.find(
-        (s) => currentTime < new Date(s.cutOffAt).getTime() && s.reserved < s.capacity,
-      );
-      if (firstAvailable) setSlotId((prev) => prev || firstAvailable.id);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
+    const firstAvailable = slots.find((slot) => slot.isOpen !== false && slot.remainingCapacity !== 0);
+    if (firstAvailable) setSlotId((previous) => previous || firstAvailable.id);
+  }, [slots]);
 
   if (items.length === 0) {
     return (
@@ -191,7 +149,7 @@ export default function CheckoutForm() {
     if (
       hasPerishables &&
       chosenSlot &&
-      (now >= new Date(chosenSlot.cutOffAt).getTime() ||
+      (Date.now() >= new Date(chosenSlot.cutOffAt).getTime() ||
         chosenSlot.reserved >= chosenSlot.capacity)
     ) {
       nextErrors.deliverySlotId =
@@ -611,14 +569,16 @@ export default function CheckoutForm() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {slots.map((slot) => {
                   const unavailable =
-                    now >= new Date(slot.cutOffAt).getTime() || slot.reserved >= slot.capacity;
+                    slot.isOpen === false ||
+                    Date.now() >= new Date(slot.cutOffAt).getTime() ||
+                    slot.reserved >= slot.capacity;
                   const selected = slotId === slot.id;
                   const dayLabel = new Intl.DateTimeFormat("en-PK", {
                     weekday: "short",
                     day: "numeric",
                     month: "short",
                     timeZone: "Asia/Karachi",
-                  }).format(new Date(`${slot.id.slice(0, 10)}T12:00:00+05:00`));
+                  }).format(new Date(`${slot.slotDate ?? slot.id.slice(0, 10)}T12:00:00+05:00`));
 
                   return (
                     <button
@@ -661,7 +621,7 @@ export default function CheckoutForm() {
                       <p className="font-body text-body-md text-ink-muted">
                         {unavailable
                           ? "Cut-off passed or slot unavailable"
-                          : "Demo chilled delivery slot"}
+                          : `${slot.remainingCapacity ?? slot.capacity - slot.reserved} places remaining`}
                       </p>
                     </button>
                   );

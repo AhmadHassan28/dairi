@@ -1,6 +1,17 @@
 import { mockProducts } from "@/data/mock";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Product } from "@/types/product";
+import type { DeliverySlot } from "@/types/order";
+
+function formatSlotTime(value: string | null): string {
+  if (!value) return "";
+  const [hoursText, minutes] = value.split(":");
+  const hours = Number(hoursText);
+  if (!Number.isFinite(hours)) return value;
+  const suffix = hours >= 12 ? "PM" : "AM";
+  const displayHours = hours % 12 || 12;
+  return `${displayHours}:${minutes} ${suffix}`;
+}
 
 /**
  * Reads the active catalogue from Supabase while keeping presentation-only
@@ -107,4 +118,34 @@ export async function getCatalogProducts(): Promise<Product[]> {
 export async function getCatalogProduct(slug: string): Promise<Product | undefined> {
   const products = await getCatalogProducts();
   return products.find((product) => product.slug === slug);
+}
+
+export async function getAvailableDeliverySlots(): Promise<DeliverySlot[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("available_delivery_slots")
+    .select("id, slot_date, template_name, starts_at, ends_at, cutoff_at, capacity, booked_count, remaining_capacity, is_open")
+    .order("slot_date", { ascending: true })
+    .order("starts_at", { ascending: true });
+
+  if (error) throw new Error(`Unable to load delivery slots: ${error.message}`);
+
+  return (data ?? []).flatMap((slot) => {
+    if (!slot.id || !slot.slot_date || !slot.template_name || !slot.starts_at || !slot.ends_at || !slot.cutoff_at) {
+      return [];
+    }
+    const label = slot.template_name.toLowerCase().includes("evening") ? "Evening" : "Morning";
+    return [{
+      id: slot.id,
+      slotDate: slot.slot_date,
+      label,
+      startTime: formatSlotTime(slot.starts_at),
+      endTime: formatSlotTime(slot.ends_at),
+      cutOffAt: `${slot.slot_date}T${slot.cutoff_at}+05:00`,
+      capacity: slot.capacity ?? 0,
+      reserved: slot.booked_count ?? 0,
+      remainingCapacity: slot.remaining_capacity ?? 0,
+      isOpen: slot.is_open === true,
+    }];
+  });
 }
