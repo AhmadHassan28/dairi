@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ShopCatalogView from "@/components/product/ShopCatalogView";
 import { mockCategories } from "@/data/mock";
+import { getCatalogProducts } from "@/lib/queries/catalog";
 
 export const instant = false;
 
@@ -17,6 +18,7 @@ export default async function CategoryPage({
   const { slug } = await params;
   const category = mockCategories.find((item) => item.slug === slug);
   if (!category) notFound();
+  const products = await getCatalogProducts();
 
   return (
     <Suspense
@@ -27,6 +29,7 @@ export default async function CategoryPage({
       }
     >
       <ShopCatalogView
+        products={products}
         activeCategory={category.slug}
         heading={category.name}
         subtitle={category.description}

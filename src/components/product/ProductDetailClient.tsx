@@ -8,14 +8,19 @@ import { MalaiMiniBadge } from "@/components/brand/MalaiIllustrations";
 import { useStoreUi } from "@/components/layout/StoreUiProvider";
 import { supportedCities } from "@/config/cities";
 import { siteConfig } from "@/config/site";
-import { mockProducts } from "@/data/mock";
 import { useCity } from "@/hooks/useCity";
 import { canShipToCity } from "@/lib/delivery";
 import { formatDate, formatPKR } from "@/lib/format";
 import { useCartStore } from "@/store/cart";
 import type { Product } from "@/types/product";
 
-export default function ProductDetailClient({ product }: { product: Product }) {
+export default function ProductDetailClient({
+  product,
+  relatedProducts,
+}: {
+  product: Product;
+  relatedProducts: Product[];
+}) {
   const { city } = useCity();
   const addItem = useCartStore((state) => state.addItem);
   const { setCartDrawerOpen } = useStoreUi();
@@ -42,8 +47,6 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
   const canOrderInSelectedCity = canShipToCity(product, city);
   const isDeliverableToCheckCity = canShipToCity(product, cityCheck);
-
-  const relatedProducts = mockProducts.filter((p) => p.id !== product.id).slice(0, 4);
 
   const handleAdd = () => {
     if (!activeVariant || !canOrderInSelectedCity) return;

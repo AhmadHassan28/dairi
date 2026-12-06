@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import ShopCatalogView from "@/components/product/ShopCatalogView";
+import { getCatalogProducts } from "@/lib/queries/catalog";
 
-export default function SearchPage() {
+export default async function SearchPage() {
+  const products = await getCatalogProducts();
   return (
     <Suspense
       fallback={
@@ -10,7 +12,7 @@ export default function SearchPage() {
         </main>
       }
     >
-      <ShopCatalogView />
+      <ShopCatalogView products={products} />
     </Suspense>
   );
 }

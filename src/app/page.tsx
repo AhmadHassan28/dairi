@@ -3,13 +3,14 @@ import { ColdChainStrip } from "@/components/home/ColdChainStrip";
 import { Hero } from "@/components/home/Hero";
 import { ProductRail } from "@/components/home/ProductRail";
 import { WhatsAppBanner } from "@/components/home/WhatsAppBanner";
-import { mockProducts } from "@/data/mock";
+import { getCatalogProducts } from "@/lib/queries/catalog";
 
-export default function HomePage() {
-  const lahoreProducts = mockProducts.filter(
+export default async function HomePage() {
+  const products = await getCatalogProducts();
+  const lahoreProducts = products.filter(
     (product) => product.fulfillmentZone === "lahore_cold_chain",
   );
-  const nationwideProducts = mockProducts.filter(
+  const nationwideProducts = products.filter(
     (product) => product.fulfillmentZone === "nationwide",
   );
 

@@ -7,7 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { MalaiMagnifyingGlassSvg } from "@/components/brand/MalaiIllustrations";
 import { useStoreUi } from "@/components/layout/StoreUiProvider";
-import { mockProducts } from "@/data/mock";
 import { useCity } from "@/hooks/useCity";
 import { canShipToCity } from "@/lib/delivery";
 import { formatDate, formatPKR } from "@/lib/format";
@@ -25,10 +24,12 @@ const FILTER_TABS: { label: string; slug: "all" | ProductCategorySlug; href: str
 ];
 
 export default function ShopCatalogView({
+  products,
   activeCategory = "all",
   heading = "Shop all",
   subtitle = "Paanch farm-to-door essentials—fresh cream & butter in Lahore, ghee & honey across 4 cities.",
 }: {
+  products: Product[];
   activeCategory?: "all" | ProductCategorySlug;
   heading?: string;
   subtitle?: string;
@@ -70,7 +71,7 @@ export default function ShopCatalogView({
     };
 
     const q = searchQuery.trim().toLowerCase();
-    let list = mockProducts.filter((p) => {
+    let list = products.filter((p) => {
       const catMatch = activeCategory === "all" || p.category === activeCategory;
       if (!catMatch) return false;
       if (!q) return true;
@@ -88,7 +89,7 @@ export default function ShopCatalogView({
       list = [...list].sort((a, b) => getActivePrice(b) - getActivePrice(a));
     }
     return list;
-  }, [activeCategory, searchQuery, sortBy, selectedSizes]);
+  }, [activeCategory, products, searchQuery, sortBy, selectedSizes]);
 
   const handleCardAdd = (product: Product) => {
     const pool = getProductSizePool(product);
@@ -108,7 +109,8 @@ export default function ShopCatalogView({
     setCartDrawerOpen(true);
   };
 
-  const butterProduct = mockProducts.find((p) => p.id === "butter")!;
+  const butterProduct = products.find((p) => p.id === "butter");
+  if (!butterProduct) return null;
   const butterPool = getProductSizePool(butterProduct);
   const butterIdx = selectedSizes["butter"] ?? 0;
   const butterVariant = butterPool[butterIdx] ?? butterPool[0];

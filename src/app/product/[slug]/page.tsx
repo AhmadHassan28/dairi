@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "@/components/product/ProductDetailClient";
 import { mockProducts } from "@/data/mock";
+import { getCatalogProduct, getCatalogProducts } from "@/lib/queries/catalog";
 import { siteConfig } from "@/config/site";
 
 export const instant = false;
@@ -10,17 +11,13 @@ export function generateStaticParams() {
   return mockProducts.map((product) => ({ slug: product.slug }));
 }
 
-function getProduct(slug: string) {
-  return mockProducts.find((product) => product.slug === slug);
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) return { title: "Product not found | Dairi" };
   return {
     title: `${product.name} | Dairi`,
@@ -39,8 +36,11 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await getCatalogProduct(slug);
   if (!product) notFound();
+  const relatedProducts = (await getCatalogProducts())
+    .filter((candidate) => candidate.id !== product.id)
+    .slice(0, 4);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -66,7 +66,7 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ProductDetailClient product={product} />
+      <ProductDetailClient product={product} relatedProducts={relatedProducts} />
     </>
   );
 }
