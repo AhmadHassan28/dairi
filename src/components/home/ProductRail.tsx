@@ -167,7 +167,7 @@ export function ProductRail({ title, products, tone = "canvas" }: ProductRailPro
                     </div>
                   </div>
 
-                  <footer className="flex items-center justify-between gap-4 pt-4 border-t border-cream-border">
+                  <footer className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-cream-border">
                     <span className="font-headline text-title-lg text-ink-dark tabular-nums">
                       {formatPKR(activeVariant?.priceRupees ?? 0)}
                     </span>

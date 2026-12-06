@@ -63,6 +63,7 @@
     scroll-behavior: smooth;
     background-color: var(--color-canvas-bg);
     color: var(--color-ink-dark);
+    overflow-x: clip;
   }
 
   body {
@@ -70,6 +71,7 @@
     color: var(--color-ink-dark);
     font-family: var(--font-body);
     font-size: 16px;
+    overflow-x: clip;
   }
 
   button:not(:disabled),

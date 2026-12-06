@@ -6,7 +6,7 @@ import { HERO_GROUP_IMAGE } from "@/data/mock";
 export function Hero() {
   return (
     <section className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12 pt-8 sm:pt-10 pb-14 sm:pb-16">
-      <div className="relative bg-pail-blue rounded-xl p-7 sm:p-12 lg:p-16 text-light-on-primary overflow-visible">
+      <div className="relative bg-pail-blue rounded-xl p-6 sm:p-12 lg:p-16 text-light-on-primary overflow-visible">
         {/* Notched Blob Cut-outs */}
         <div
           className="hidden md:block absolute -left-1 top-16 w-8 h-8 bg-canvas-bg rounded-r-full"
@@ -17,12 +17,12 @@ export function Hero() {
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-12 items-center gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
           {/* Left: Headline, Support Text, Gold Pill CTA */}
-          <div className="col-span-12 lg:col-span-6 flex flex-col items-start gap-6">
+          <div className="lg:col-span-6 min-w-0 flex flex-col items-start gap-5 sm:gap-6">
             <Link
               href="/meet-malai"
-              className="inline-flex items-center gap-2 rounded-full bg-honey-gold text-ink-dark px-4 py-1.5 font-label text-label-md hover:bg-vanilla-cream transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-honey-gold text-ink-dark px-4 py-1.5 font-label text-sm sm:text-label-md hover:bg-vanilla-cream transition-colors"
             >
               Malai approved • Farm-to-Door
             </Link>
@@ -31,21 +31,21 @@ export function Hero() {
               Makkhan lagao, zindagi banao.
             </h1>
 
-            <p className="font-body text-body-lg text-vanilla-cream max-w-prose text-pretty">
+            <p className="font-body text-body-md sm:text-body-lg text-vanilla-cream max-w-prose text-pretty">
               Fresh by morning, on your table by evening. Chilled dairy in Lahore, plus desi ghee
               and honey across 4 cities.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2 w-full">
               <a
                 href="#lahore-fresh"
-                className="inline-flex items-center justify-center rounded-full bg-honey-gold text-ink-dark px-7 sm:px-8 py-3.5 sm:py-4 font-label text-label-lg transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vanilla-cream"
+                className="inline-flex items-center justify-center rounded-full bg-honey-gold text-ink-dark px-6 sm:px-8 py-3.5 sm:py-4 font-label text-label-lg transition-transform hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vanilla-cream"
               >
                 Order Fresh Today
               </a>
               <a
                 href="#cold-chain"
-                className="inline-flex items-center justify-center rounded-full border-2 border-vanilla-cream text-vanilla-cream px-6 sm:px-7 py-3 sm:py-3.5 font-label text-label-lg hover:bg-vanilla-cream hover:text-ink-dark transition-colors"
+                className="inline-flex items-center justify-center rounded-full border-2 border-vanilla-cream text-vanilla-cream px-5 sm:px-7 py-3 sm:py-3.5 font-label text-label-lg hover:bg-vanilla-cream hover:text-ink-dark transition-colors"
               >
                 How we keep it cold
               </a>
@@ -53,17 +53,17 @@ export function Hero() {
           </div>
 
           {/* Right: Glossy Product Group Shot + Malai Calf Mascot Peeking */}
-          <div className="col-span-12 lg:col-span-6 relative flex justify-center">
+          <div className="lg:col-span-6 min-w-0 relative flex justify-center">
             <Link
               href="/meet-malai"
-              className="absolute -top-8 sm:-top-10 -right-1 sm:-right-2 z-20 w-28 h-28 sm:w-36 sm:h-36 hover:scale-105 transition-transform"
+              className="absolute -top-7 sm:-top-10 right-0 sm:-right-2 z-20 w-24 h-24 sm:w-36 sm:h-36 hover:scale-105 transition-transform"
               aria-label="Meet Malai the Dairi calf mascot"
               title="Meet Malai"
             >
               <MalaiPeekingSvg className="w-full h-full drop-shadow-md" />
             </Link>
 
-            <div className="relative z-10 w-full max-w-[540px] h-[280px] sm:h-[380px] rounded-lg overflow-hidden border-2 border-deep-blue bg-pail-blue">
+            <div className="relative z-10 w-full max-w-[540px] h-[240px] sm:h-[380px] rounded-lg overflow-hidden border-2 border-deep-blue bg-pail-blue">
               <Image
                 src={HERO_GROUP_IMAGE}
                 alt="Dairi fresh cream tub, butter block, desi ghee jar, and amber honey jar"

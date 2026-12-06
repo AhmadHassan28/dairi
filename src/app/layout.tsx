@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={<div className="h-[68px] md:h-[116px] bg-pail-blue" />}>
             <Header />
           </Suspense>
-          <div className="flex-1">{children}</div>
+          <div className="flex-1 min-w-0 w-full">{children}</div>
           <Suspense fallback={<div className="h-48 bg-pail-blue rounded-xl mx-4 sm:mx-6 lg:mx-12" />}>
             <Footer />
           </Suspense>

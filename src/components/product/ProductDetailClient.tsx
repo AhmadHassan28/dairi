@@ -301,7 +301,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={!canOrderInSelectedCity}
               onClick={handleAdd}
-              className="flex-1 min-w-[220px] inline-flex items-center justify-center rounded-full bg-pail-blue text-light-on-primary px-8 py-4 font-label text-label-lg hover:bg-deep-blue transition-colors disabled:cursor-not-allowed disabled:bg-vanilla-cream disabled:text-ink-muted disabled:border disabled:border-cream-border"
+              className="flex-1 min-w-[160px] sm:min-w-[220px] inline-flex items-center justify-center rounded-full bg-pail-blue text-light-on-primary px-6 sm:px-8 py-4 font-label text-label-lg hover:bg-deep-blue transition-colors disabled:cursor-not-allowed disabled:bg-vanilla-cream disabled:text-ink-muted disabled:border disabled:border-cream-border"
             >
               {canOrderInSelectedCity ? "Add to Cart" : "Lahore only"}
             </button>

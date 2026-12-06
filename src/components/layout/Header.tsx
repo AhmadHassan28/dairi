@@ -39,13 +39,13 @@ export default function Header() {
   const isCheckout = pathname === "/checkout";
   const isConfirmation = pathname.startsWith("/checkout/success");
 
-  // Streamlined Checkout Header (exact Stitch Checkout screen)
+  // Streamlined Checkout Header
   if (isCheckout) {
     return (
-      <header className="sticky top-0 z-40 bg-pail-blue text-light-on-primary shadow-sm">
+      <header className="sticky top-0 z-40 w-full bg-pail-blue text-light-on-primary shadow-sm">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-12 items-center gap-2 lg:gap-6 py-3.5">
-            <div className="col-span-4 lg:col-span-5 flex items-center gap-3">
+          <div className="grid grid-cols-[1fr_auto_1fr] md:grid-cols-12 items-center gap-2 lg:gap-6 py-3.5">
+            <div className="md:col-span-5 flex items-center gap-3 min-w-0">
               <Link
                 href="/cart"
                 className="inline-flex items-center gap-1.5 shrink-0 rounded-full bg-deep-blue text-light-on-primary px-3 lg:px-4 py-2 font-label text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors"
@@ -56,7 +56,7 @@ export default function Header() {
               </Link>
             </div>
 
-            <div className="col-span-4 lg:col-span-2 flex justify-center">
+            <div className="md:col-span-2 flex justify-center">
               <Link
                 href="/"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-honey-gold"
@@ -68,7 +68,7 @@ export default function Header() {
               </Link>
             </div>
 
-            <div className="col-span-4 lg:col-span-5 flex items-center justify-end gap-3">
+            <div className="md:col-span-5 flex items-center justify-end gap-3 min-w-0">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-deep-blue text-light-on-primary px-3 lg:px-4 py-2 font-label text-label-md">
                 <Lock className="size-4" aria-hidden="true" />
                 <span className="hidden sm:inline whitespace-nowrap">Secure Checkout</span>
@@ -81,26 +81,27 @@ export default function Header() {
     );
   }
 
-  // Streamlined Order Confirmation Header (exact Stitch Order Confirmation screen)
+  // Streamlined Order Confirmation Header
   if (isConfirmation) {
     return (
-      <header className="sticky top-0 z-40 bg-pail-blue text-light-on-primary shadow-sm">
+      <header className="sticky top-0 z-40 w-full bg-pail-blue text-light-on-primary shadow-sm">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="grid grid-cols-12 items-center gap-4 lg:gap-6 py-3.5">
-            <div className="col-span-4 lg:col-span-5 flex items-center">
+          <div className="grid grid-cols-[1fr_auto_1fr] md:grid-cols-12 items-center gap-2 lg:gap-6 py-3.5">
+            <div className="md:col-span-5 flex items-center min-w-0">
               <Link
                 href="/search"
-                className="inline-flex items-center gap-2 rounded-full bg-deep-blue text-light-on-primary px-4 py-2 font-label text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-deep-blue text-light-on-primary px-3 sm:px-4 py-2 font-label text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors"
               >
                 <Store className="size-4" aria-hidden="true" />
                 <span className="hidden sm:inline whitespace-nowrap">Shop all</span>
+                <span className="sm:hidden">Shop</span>
               </Link>
             </div>
 
-            <div className="col-span-4 lg:col-span-2 flex justify-center">
+            <div className="md:col-span-2 flex justify-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-honey-gold"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-honey-gold"
               >
                 <span className="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-primary tracking-tight">
                   dairi
@@ -109,8 +110,8 @@ export default function Header() {
               </Link>
             </div>
 
-            <div className="col-span-4 lg:col-span-5 flex items-center justify-end">
-              <span className="inline-flex items-center gap-2 rounded-full bg-meadow-green text-light-on-fresh px-4 py-2 font-label text-label-md">
+            <div className="md:col-span-5 flex items-center justify-end min-w-0">
+              <span className="inline-flex items-center gap-2 rounded-full bg-meadow-green text-light-on-fresh px-3 sm:px-4 py-2 font-label text-label-md">
                 <CheckCircle2 className="size-4" aria-hidden="true" />
                 <span className="hidden sm:inline whitespace-nowrap">Confirmed</span>
               </span>
@@ -135,12 +136,12 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-pail-blue text-light-on-primary shadow-sm">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-12">
-        {/* Tier 1 */}
-        <div className="grid grid-cols-12 items-center gap-2 sm:gap-4 lg:gap-6 py-3 sm:py-3.5">
-          {/* Left: Menu (mobile) + City Chip + Search */}
-          <div className="col-span-5 flex items-center gap-2 sm:gap-3">
+    <header className="sticky top-0 z-40 w-full bg-pail-blue text-light-on-primary shadow-sm">
+      <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-12">
+        {/* Tier 1: [1fr auto 1fr] on mobile so logo never collides; 12-col grid on md+ */}
+        <div className="grid grid-cols-[1fr_auto_1fr] md:grid-cols-12 items-center gap-2 sm:gap-4 lg:gap-6 py-3 sm:py-3.5">
+          {/* Left: Menu (mobile) + City Chip + Search (md+) */}
+          <div className="md:col-span-5 flex items-center gap-1.5 sm:gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -154,11 +155,11 @@ export default function Header() {
               type="button"
               onClick={() => setCityModalOpen(true)}
               aria-label={`Delivering to ${city}. Change city`}
-              className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0 rounded-full bg-deep-blue text-light-on-primary px-3 sm:px-4 py-2 font-label text-sm sm:text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-2 min-w-0 max-w-full rounded-full bg-deep-blue text-light-on-primary px-2.5 sm:px-4 py-1.5 sm:py-2 font-label text-sm sm:text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors"
             >
               <MapPin className="size-4 shrink-0" aria-hidden="true" />
               <span className="hidden lg:inline whitespace-nowrap">Delivering to: {city}</span>
-              <span className="lg:hidden whitespace-nowrap">{city}</span>
+              <span className="lg:hidden truncate">{city}</span>
             </button>
 
             <form
@@ -185,10 +186,10 @@ export default function Header() {
           </div>
 
           {/* Center: Wordmark */}
-          <div className="col-span-2 flex justify-center">
+          <div className="md:col-span-2 flex justify-center shrink-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-2 sm:px-4 py-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-honey-gold"
+              className="inline-flex items-center gap-1.5 px-1.5 sm:px-4 py-1 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-honey-gold"
             >
               <span className="font-display text-headline-lg-mobile sm:text-headline-lg text-light-on-primary tracking-tight">
                 dairi
@@ -201,7 +202,7 @@ export default function Header() {
           </div>
 
           {/* Right: Meet Malai / Account + Cart */}
-          <div className="col-span-5 flex items-center justify-end gap-2 sm:gap-3">
+          <div className="md:col-span-5 flex items-center justify-end gap-1.5 sm:gap-3 min-w-0">
             <Link
               href="/meet-malai"
               className={`hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 font-label text-label-md transition-colors whitespace-nowrap shrink-0 ${
@@ -226,7 +227,7 @@ export default function Header() {
               type="button"
               onClick={() => setCartDrawerOpen(true)}
               aria-label={`Shopping cart with ${cartCount} items`}
-              className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-deep-blue text-light-on-primary ps-3 sm:ps-4 pe-2.5 sm:pe-3 py-1.5 sm:py-2 font-label text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 rounded-full bg-deep-blue text-light-on-primary ps-2.5 sm:ps-4 pe-2 sm:pe-3 py-1.5 sm:py-2 font-label text-label-md hover:bg-honey-gold hover:text-ink-dark transition-colors shrink-0"
             >
               <ShoppingBag className="size-5" aria-hidden="true" />
               <span className="hidden sm:inline">Cart</span>
@@ -237,7 +238,7 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Tier 2: Category Navigation */}
+        {/* Tier 2: Category Navigation (md+) */}
         <nav
           aria-label="Product categories"
           className="hidden md:block border-t border-deep-blue py-2.5"

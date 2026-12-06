@@ -18,8 +18,8 @@ export function ColdChainStrip() {
           aria-hidden="true"
         />
 
-        <div className="grid grid-cols-12 items-center gap-8">
-          <div className="col-span-12 lg:col-span-9 flex flex-col gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+          <div className="lg:col-span-9 min-w-0 flex flex-col gap-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-5">
                 <span className="font-display text-display-lg-mobile sm:text-display-xl text-honey-gold tabular-nums">
@@ -81,7 +81,7 @@ export function ColdChainStrip() {
             </div>
           </div>
 
-          <div className="col-span-12 lg:col-span-3 flex justify-center">
+          <div className="lg:col-span-3 min-w-0 flex justify-center">
             <div
               className="w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center"
               aria-label="Malai peeking out of a Dairi chilled delivery bag"

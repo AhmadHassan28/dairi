@@ -14,7 +14,7 @@ export default function HomePage() {
   );
 
   return (
-    <main id="top">
+    <main id="top" className="overflow-x-clip">
       <Hero />
       <CategoryGrid />
       <ProductRail title="Lahore Fresh Today" products={lahoreProducts} tone="vanilla" />
