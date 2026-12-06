@@ -58,6 +58,7 @@ export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [now, setNow] = useState(() => Date.now());
 
   const hasPerishables = items.some((item) => isColdChainZone(item.fulfillmentZone));
   const blockedItems = getBlockedItems(items, city);
@@ -74,8 +75,14 @@ export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
     setValues((current) => ({ ...current, [key]: value }));
 
   useEffect(() => {
-    const firstAvailable = slots.find((slot) => slot.isOpen !== false && slot.remainingCapacity !== 0);
-    if (firstAvailable) setSlotId((previous) => previous || firstAvailable.id);
+    const timer = window.setTimeout(() => {
+      const firstAvailable = slots.find(
+        (slot) => slot.isOpen !== false && slot.remainingCapacity !== 0,
+      );
+      if (firstAvailable) setSlotId((previous) => previous || firstAvailable.id);
+      setNow(Date.now());
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [slots]);
 
   if (items.length === 0) {
@@ -563,14 +570,14 @@ export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
               </div>
 
               <p className="font-body text-sm text-ink-muted">
-                Mock availability only; timings and cut-offs need confirmation.
+                Live Lahore slot availability. Cut-offs and capacity remain demo operations values until confirmed.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {slots.map((slot) => {
                   const unavailable =
                     slot.isOpen === false ||
-                    Date.now() >= new Date(slot.cutOffAt).getTime() ||
+                    now >= new Date(slot.cutOffAt).getTime() ||
                     slot.reserved >= slot.capacity;
                   const selected = slotId === slot.id;
                   const dayLabel = new Intl.DateTimeFormat("en-PK", {
