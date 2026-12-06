@@ -40,7 +40,7 @@ conflicts with a generic default, this file wins.
 | `surface` | `#FFFFFF` | Cards, inputs |
 | `ink` | `#1F2433` | Body text, dark text on gold |
 | `ink-muted` | `#5B6070` | Secondary text |
-| `meadow-green` | `#15803D` | Cold-chain, fresh, PFA-verified badges only |
+| `meadow-green` | `#15803D` | Cold-chain and fresh badges only |
 | `butter-tint` | `#FEF3C7` | Soft highlight surface, batch callouts |
 | `danger` | `#B91C1C` | Errors, blocked-cart notices |
 
@@ -133,8 +133,8 @@ warning where applicable. Sticky Add to Cart bar on mobile.
 **Floating helpers:** back-to-top and a WhatsApp chat button, bottom-right, 48px minimum,
 never overlapping the sticky cart bar.
 
-**Footer (rounded container in `pail-blue`, white text):** logo, PFA license number, Lahore
-dispatch hub phone and WhatsApp, timings, social icons, policy links (Terms, Privacy, Delivery
+**Footer (rounded container in `pail-blue`, white text):** logo, Lahore dispatch hub phone and
+WhatsApp, timings, social icons, policy links (Terms, Privacy, Delivery
 Policy, Return and Replacement Policy, FAQs), allergen and storage notice. Every page.
 
 **Mobile first:** most traffic will be phones. Design at 390px first, tap targets 44px
@@ -231,10 +231,8 @@ The five-product mock catalogue uses integer demo prices. Replace with real pric
 
 ## 10. Compliance and footer (non-negotiable)
 
-Every page footer shows: Dairi's **Punjab Food Authority (PFA) license number** (read from
-config, never hard-coded or invented), Lahore dispatch hub phone/WhatsApp, allergen and storage
-notices, and the perishable replacement policy. If the license number is not yet set, render a
-visible build-time warning in development rather than shipping an empty footer.
+Every page footer shows Lahore dispatch hub phone/WhatsApp, allergen and storage notices, and the
+perishable replacement policy.
 
 ## 11. Quick checklist before finishing any task
 
@@ -244,5 +242,5 @@ visible build-time warning in development rather than shipping an empty footer.
 - [ ] Batch date, shelf life, and storage shown for each product
 - [ ] Honey infant warning present
 - [ ] Mobile layout checked at 390px
-- [ ] Footer has PFA license, hub contact, notices, policies
+- [ ] Footer has hub contact, notices, policies
 - [ ] No service-role key in client code; RLS on every table

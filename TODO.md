@@ -3,7 +3,6 @@
 - [ ] Replace demo integer catalogue prices with real prices before launch.
 - [ ] Replace demo batch codes, dates, shelf-life, harvest/origin, storage and process data with verified product records.
 - [ ] Supply and approve final product photography for each of the five products.
-- [ ] Supply verified PFA license number.
 - [ ] Supply Lahore dispatch phone, WhatsApp number and dispatch address.
 - [ ] Supply verified bank name, account title, IBAN and Raast ID before enabling transfer instructions.
 - [ ] Connect optional receipt upload to approved private storage and define file type/size limits.

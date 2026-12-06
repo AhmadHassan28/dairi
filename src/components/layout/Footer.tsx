@@ -9,7 +9,6 @@ import { useStoreUi } from "@/components/layout/StoreUiProvider";
 export default function Footer() {
   const pathname = usePathname();
   const { setWhatsAppOpen } = useStoreUi();
-  const missingLicense = !siteConfig.pfaLicense;
   const isCheckout = pathname === "/checkout";
   const isConfirmation = pathname.startsWith("/checkout/success");
 
@@ -25,8 +24,6 @@ export default function Footer() {
             <span className="w-2.5 h-2.5 rounded-full bg-honey-gold mb-3" aria-hidden="true" />
           </Link>
           <p className="font-body text-body-md text-vanilla-cream">
-            PFA Licence:{" "}
-            {siteConfig.pfaLicense ?? "TODO — verified license number required"} •{" "}
             {siteConfig.phone} • Cash on Delivery &amp; Bank transfer / Raast
           </p>
         </div>
@@ -41,7 +38,7 @@ export default function Footer() {
     >
       <div className="bg-pail-blue text-light-on-primary rounded-xl p-8 sm:p-12 flex flex-col gap-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          {/* Brand & PFA Licence */}
+          {/* Brand */}
           <div className="md:col-span-4 flex flex-col gap-4">
             <Link href="/" className="inline-flex items-center gap-1.5 self-start">
               <span className="font-display text-headline-lg text-light-on-primary">dairi</span>
@@ -51,15 +48,6 @@ export default function Footer() {
               {siteConfig.tagline} Flat delivery fee PKR {siteConfig.deliveryFeeRupees}. Cash on
               Delivery &amp; Bank transfer / Raast.
             </p>
-            <p className="inline-flex items-center self-start rounded-full bg-honey-gold text-ink-dark px-4 py-1.5 font-label text-label-md">
-              PFA Licence:{" "}
-              {siteConfig.pfaLicense ?? "TODO — verified license number required"}
-            </p>
-            {missingLicense && (
-              <p className="rounded-md bg-deep-blue px-3.5 py-2 text-sm font-semibold text-honey-gold">
-                Development warning: NEXT_PUBLIC_PFA_LICENSE is not configured.
-              </p>
-            )}
           </div>
 
           {/* Customer Care & Timings */}
