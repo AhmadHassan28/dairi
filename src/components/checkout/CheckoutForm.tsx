@@ -14,14 +14,13 @@ import { supportedCities } from "@/config/cities";
 import { siteConfig } from "@/config/site";
 import { mockProducts } from "@/data/mock";
 import { useCity } from "@/hooks/useCity";
-import { saveDemoOrder } from "@/lib/demo-orders";
 import { getBlockedItems, isColdChainZone } from "@/lib/delivery";
 import { formatPKR } from "@/lib/format";
 import { getCartSubtotal, getOrderTotal } from "@/lib/order-totals";
 import { addressSchema } from "@/lib/validation/address";
 import { checkoutSchema } from "@/lib/validation/checkout";
 import { useCartStore } from "@/store/cart";
-import type { DeliverySlot, Order, PaymentMethod } from "@/types/order";
+import type { DeliverySlot, PaymentMethod } from "@/types/order";
 
 type Values = {
   customerName: string;
@@ -215,30 +214,36 @@ export default function CheckoutForm() {
     }
 
     setSubmitting(true);
-    window.setTimeout(() => {
-      const orderId = `DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-      const order: Order = {
-        id: orderId,
-        orderNumber: orderId,
-        customerName: values.customerName.trim(),
-        phone: values.phone,
+    void fetch("/api/orders", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        customerName: values.customerName,
         address: addressPayload,
-        items: items.map((item) => ({
-          ...item,
-          unitPriceRupees: prices.get(item.variantId) ?? 0,
-        })),
         paymentMethod,
-        status: paymentMethod === "bank_transfer" ? "pending_payment" : "confirmed",
-        deliverySlot: hasPerishables ? chosenSlot : undefined,
-        subtotalRupees: subtotal,
-        deliveryFeeRupees: siteConfig.deliveryFeeRupees,
-        totalRupees: total,
-        createdAt: new Date().toISOString(),
-      };
-      saveDemoOrder(order);
-      clearCart();
-      router.push(`/checkout/success/${orderId}`);
-    }, 250);
+        deliverySlotId: hasPerishables ? slotId : undefined,
+        idempotencyKey: crypto.randomUUID(),
+        cart: items.map((item) => ({
+          productId: item.productId,
+          size: item.size,
+          optionValue: item.optionValue,
+          quantity: item.quantity,
+        })),
+      }),
+    })
+      .then(async (response) => {
+        const result = (await response.json()) as { error?: string; orderId?: string; orderNumber?: string };
+        if (!response.ok || !result.orderId || !result.orderNumber) {
+          throw new Error(result.error ?? "Unable to place the order.");
+        }
+        clearCart();
+        router.push(`/checkout/success/${result.orderId}?order=${encodeURIComponent(result.orderNumber)}`);
+      })
+      .catch((error: unknown) => {
+        setSubmitting(false);
+        setSubmitError(error instanceof Error ? error.message : "Unable to place the order.");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
   }
 
   const cartCount = items.reduce((sum, i) => sum + i.quantity, 0);

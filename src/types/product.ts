@@ -4,6 +4,8 @@ export type ProductSize = "250g" | "500g" | "1kg";
 
 export interface ProductVariant {
   id: string;
+  /** Supabase variant UUID used by the server when creating an order. */
+  databaseId?: string;
   productId: string;
   size: ProductSize;
   priceRupees: number;

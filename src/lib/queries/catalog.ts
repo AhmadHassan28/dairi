@@ -58,6 +58,7 @@ export async function getCatalogProducts(): Promise<Product[]> {
         return [
           {
             ...presentationVariant,
+            databaseId: dbVariant.id,
             priceRupees: dbVariant.price_rupees,
             available: availability.get(dbVariant.id) ?? false,
           },

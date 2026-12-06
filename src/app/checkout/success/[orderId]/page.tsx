@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { use, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Bike, Check, MessageCircle, Snowflake } from "lucide-react";
 import { MalaiCelebratingSvg } from "@/components/brand/MalaiIllustrations";
 import { siteConfig } from "@/config/site";
@@ -14,18 +15,25 @@ type Props = { params: Promise<{ orderId: string }> };
 
 export default function CheckoutSuccessPage({ params }: Props) {
   const { orderId } = use(params);
+  const searchParams = useSearchParams();
+  const realOrderNumber = searchParams.get("order");
   const [order, setOrder] = useState<Order | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(Boolean(realOrderNumber));
 
   useEffect(() => {
+    if (realOrderNumber) {
+      return;
+    }
     const timer = window.setTimeout(() => {
       setOrder(getDemoOrders().find((candidate) => candidate.id === orderId) ?? null);
       setLoaded(true);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [orderId]);
+  }, [orderId, realOrderNumber]);
 
-  const shareMessage = order
+  const shareMessage = realOrderNumber
+    ? `Dairi order ${realOrderNumber}: your order has been received.`
+    : order
     ? `Dairi demo order ${order.orderNumber}: ${formatPKR(getOrderTotal(order.subtotalRupees))} total. This is a demo only; no real order was placed.`
     : "Dairi demo order. This is a demo only; no real order was placed.";
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
@@ -44,6 +52,38 @@ export default function CheckoutSuccessPage({ params }: Props) {
           <div className="h-24 rounded-lg bg-vanilla-cream" />
           <span className="sr-only">Loading demo order details…</span>
         </div>
+      ) : realOrderNumber ? (
+        <section className="relative bg-pail-blue text-light-on-primary rounded-xl p-7 sm:p-8 lg:p-12 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+            <div className="lg:col-span-8 flex flex-col items-start gap-4">
+              <span className="inline-flex items-center gap-2 rounded-full bg-honey-gold text-ink-dark px-4 py-1.5 font-label text-label-md tabular-nums">
+                Order #{realOrderNumber}
+              </span>
+              <h1 className="font-display text-display-xl-mobile md:text-display-xl text-light-on-primary">
+                Order received!
+              </h1>
+              <p className="font-body text-body-lg text-vanilla-cream max-w-xl">
+                Shukriya. Your order has been securely recorded. We will confirm the details before dispatch.
+              </p>
+              <p className="font-body text-body-md text-vanilla-cream max-w-xl">
+                The final total includes the flat PKR 300 delivery fee. Keep this order number for support.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex justify-center">
+              <div className="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center" aria-label="Malai calf celebrating with a honey drip">
+                <MalaiCelebratingSvg />
+              </div>
+            </div>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/track-order" className="rounded-full bg-honey-gold text-ink-dark px-6 py-3.5 font-label text-label-lg">
+              Track your order
+            </Link>
+            <Link href="/search" className="rounded-full border-2 border-white text-white px-6 py-3.5 font-label text-label-lg">
+              Continue shopping
+            </Link>
+          </div>
+        </section>
       ) : !order ? (
         <section className="bg-card-surface border border-cream-border rounded-xl p-8 sm:p-12 text-center max-w-2xl mx-auto flex flex-col items-center gap-4 shadow-sm">
           <h1 className="font-display text-headline-lg text-ink-dark">
