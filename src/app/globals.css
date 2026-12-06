@@ -84,12 +84,12 @@
 /* Keep functional text at 14px minimum across the storefront per SKILL.md */
 .text-xs {
   font-size: 0.875rem;
-  line-height: 1.25rem;
+  line-height: 1.35rem;
 }
 
 .text-sm {
-  font-size: 0.875rem;
-  line-height: 1.35rem;
+  font-size: 0.9375rem;
+  line-height: 1.45rem;
 }
 
 button,
