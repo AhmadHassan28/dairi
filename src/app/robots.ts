@@ -1,4 +1,10 @@
-export default function robots() {
-  return { rules: { userAgent: "*", disallow: "/admin" } };
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/account"] },
+    sitemap: new URL("/sitemap.xml", siteConfig.siteUrl).toString(),
+  };
 }
 

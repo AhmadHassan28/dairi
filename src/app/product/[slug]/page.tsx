@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "@/components/product/ProductDetailClient";
 import { mockProducts } from "@/data/mock";
+import { siteConfig } from "@/config/site";
 
 export const instant = false;
 
@@ -55,7 +56,7 @@ export default async function ProductPage({
       availability: variant.available
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
-      url: `/product/${product.slug}`,
+      url: new URL(`/product/${product.slug}`, siteConfig.siteUrl).toString(),
     })),
   };
 

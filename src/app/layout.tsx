@@ -11,6 +11,7 @@ import CitySelectorModal from "@/components/layout/CitySelectorModal";
 import MobileMenu from "@/components/layout/MobileMenu";
 import SupportModals from "@/components/layout/SupportModals";
 import CartDrawer from "@/components/cart/CartDrawer";
+import { siteConfig } from "@/config/site";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -28,6 +29,20 @@ export const metadata: Metadata = {
   title: "Dairi — Farm-to-Door Dairy & Honey",
   description:
     "Fresh cream and butter delivered chilled in Lahore, plus desi ghee and raw honey across 4 cities in Pakistan.",
+  metadataBase: new URL(siteConfig.siteUrl),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Dairi",
+    title: "Dairi - Farm-to-Door Dairy & Honey",
+    description: "Fresh dairy and raw honey delivered to your door.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dairi - Farm-to-Door Dairy & Honey",
+    description: "Fresh dairy and raw honey delivered to your door.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,6 +52,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fraunces.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-canvas-bg font-body text-ink-dark">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: siteConfig.name,
+              url: siteConfig.siteUrl,
+              description: siteConfig.tagline,
+            }),
+          }}
+        />
         <StoreUiProvider>
           <TopNotice />
           <Suspense fallback={<div className="h-[68px] md:h-[116px] bg-pail-blue" />}>
