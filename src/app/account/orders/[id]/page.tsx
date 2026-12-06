@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReceiptUpload from "@/components/checkout/ReceiptUpload";
-import { siteConfig } from "@/config/site";
 import { formatPKR } from "@/lib/format";
 import { getAuthenticatedOrderDetail } from "@/lib/queries/orders";
 

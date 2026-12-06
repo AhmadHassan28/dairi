@@ -207,8 +207,8 @@ The five-product mock catalogue uses integer demo prices. Replace with real pric
 - **Stack:** Next.js (App Router), TypeScript `strict: true`, Tailwind CSS, Supabase
   (Postgres, Auth, Storage), Vercel.
 - **Security:**
-  - `SUPABASE_SERVICE_ROLE_KEY` only in server-only code. Never in client code or any
-    `NEXT_PUBLIC_` variable.
+  - `SUPABASE_SECRET_KEY` only in server-only code. Never in client code or any
+    `NEXT_PUBLIC_` variable. Do not use the legacy `SUPABASE_SERVICE_ROLE_KEY` name.
   - RLS enabled on every table, including `products`, `product_variants`, `batches`, `orders`,
     `order_items`, `addresses`, `delivery_slots`, `payments`. Public read only where needed
     (catalog). Orders readable only by their owner or admins.
