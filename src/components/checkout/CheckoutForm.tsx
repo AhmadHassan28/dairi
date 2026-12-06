@@ -198,12 +198,12 @@ export default function CheckoutForm({ slots }: { slots: DeliverySlot[] }) {
       }),
     })
       .then(async (response) => {
-        const result = (await response.json()) as { error?: string; orderId?: string; orderNumber?: string };
+        const result = (await response.json()) as { error?: string; orderId?: string; orderNumber?: string; totalRupees?: number };
         if (!response.ok || !result.orderId || !result.orderNumber) {
           throw new Error(result.error ?? "Unable to place the order.");
         }
         clearCart();
-        router.push(`/checkout/success/${result.orderId}?order=${encodeURIComponent(result.orderNumber)}`);
+        router.push(`/checkout/success/${result.orderId}?order=${encodeURIComponent(result.orderNumber)}&total=${result.totalRupees}`);
       })
       .catch((error: unknown) => {
         setSubmitting(false);

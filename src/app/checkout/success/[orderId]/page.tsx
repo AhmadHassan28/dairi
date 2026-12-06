@@ -9,6 +9,7 @@ import { siteConfig } from "@/config/site";
 import { getDemoOrders } from "@/lib/demo-orders";
 import { formatPKR } from "@/lib/format";
 import { getOrderTotal } from "@/lib/order-totals";
+import { createWhatsAppLink } from "@/lib/whatsapp";
 import type { Order } from "@/types/order";
 
 type Props = { params: Promise<{ orderId: string }> };
@@ -17,6 +18,7 @@ export default function CheckoutSuccessPage({ params }: Props) {
   const { orderId } = use(params);
   const searchParams = useSearchParams();
   const realOrderNumber = searchParams.get("order");
+  const realTotalRupees = Number(searchParams.get("total"));
   const [order, setOrder] = useState<Order | null>(null);
   const [loaded, setLoaded] = useState(Boolean(realOrderNumber));
 
@@ -37,6 +39,9 @@ export default function CheckoutSuccessPage({ params }: Props) {
     ? `Dairi demo order ${order.orderNumber}: ${formatPKR(getOrderTotal(order.subtotalRupees))} total. This is a demo only; no real order was placed.`
     : "Dairi demo order. This is a demo only; no real order was placed.";
   const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+  const confirmWhatsAppUrl = realOrderNumber && Number.isSafeInteger(realTotalRupees) && realTotalRupees >= 0
+    ? createWhatsAppLink(`Hi Dairi, I placed order ${realOrderNumber} (${formatPKR(realTotalRupees)}). Please confirm.`)
+    : null;
 
   return (
     <main
@@ -76,6 +81,10 @@ export default function CheckoutSuccessPage({ params }: Props) {
             </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
+            {confirmWhatsAppUrl && <a href={confirmWhatsAppUrl} target="_blank" rel="noreferrer" className="rounded-full bg-honey-gold text-ink-dark px-6 py-3.5 font-label text-label-lg">
+              <MessageCircle className="mr-2 inline-block size-5" aria-hidden="true" />
+              Confirm on WhatsApp
+            </a>}
             <Link href="/track-order" className="rounded-full bg-honey-gold text-ink-dark px-6 py-3.5 font-label text-label-lg">
               Track your order
             </Link>

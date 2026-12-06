@@ -36,6 +36,11 @@ stored in `email_outbox` and can be retried with `POST /api/email/retry` using t
 `x-email-retry-secret` header. The customer email templates are present but disabled unless
 `EMAIL_CUSTOMER_ENABLED=true`.
 
+## WhatsApp
+
+WhatsApp order links use `NEXT_PUBLIC_DAIRY_WHATSAPP` and open a click-to-chat draft. The
+shop replies from the WhatsApp Business app; no WhatsApp API integration is used.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
