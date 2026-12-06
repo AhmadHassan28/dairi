@@ -384,6 +384,28 @@ export type Database = {
           },
         ]
       }
+      payment_webhook_events: {
+        Row: {
+          event_id: string
+          payload_hash: string
+          processed_at: string
+          provider: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          payload_hash: string
+          processed_at?: string
+          provider: string
+        }
+        Update: {
+          event_id?: string
+          payload_hash?: string
+          processed_at?: string
+          provider?: string
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount_rupees: number
@@ -672,6 +694,21 @@ export type Database = {
       generate_upcoming_delivery_slots: {
         Args: { p_days?: number }
         Returns: number
+      }
+      process_payment_webhook: {
+        Args: {
+          p_amount_rupees: number
+          p_event_id: string
+          p_order_id: string
+          p_order_number: string
+          p_payload_hash: string
+          p_provider: string
+          p_status: Database["public"]["Enums"]["payment_status"]
+        }
+        Returns: {
+          duplicate_event: boolean
+          order_id: string
+        }[]
       }
     }
     Enums: {

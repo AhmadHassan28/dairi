@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
+import { handlePaymentWebhook } from "@/lib/payments/webhook";
 
-export async function POST() {
-  return NextResponse.json({ ok: true });
+export async function POST(request: Request) {
+  return handlePaymentWebhook(request, "payfast", process.env.PAYFAST_SECRET);
 }
