@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     .from("payments")
     .update({ receipt_path: path, status: "submitted" })
     .eq("order_id", order.id)
-    .eq("status", "pending");
+    .in("status", ["pending", "rejected"]);
   if (updateError) {
     await supabase.storage.from("payment-receipts").remove([path]);
     return NextResponse.json({ error: "Receipt could not be linked to the order." }, { status: 500 });
