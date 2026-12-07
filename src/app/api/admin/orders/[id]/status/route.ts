@@ -7,7 +7,7 @@ const bodySchema = z.object({ status: z.enum(["pending_confirmation", "pending_p
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
   const adminUser = await getAdminUser();
-  if (!adminUser) return NextResponse.json({ error: "Not found." }, { status: 404 });
+  if (!adminUser) return NextResponse.json({ error: "Forbidden." }, { status: 403 });
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid order status." }, { status: 400 });
   const { id } = await context.params;
